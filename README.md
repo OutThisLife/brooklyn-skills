@@ -49,7 +49,9 @@ please /clean your work and then /pr-update
 /ui-only while we get the settings panel looking right, then /visual-verify
 /engraved-figures — turn this material into a monochrome scientific plate
 /modern-web-guidance before this dialog — native platform patterns first, with fallbacks
-/research whether anyone solves partial-file uploads with resumable PUTs
+/research how others resume interrupted uploads, including code we can reuse
+/research what changed since our last literature review on agent memory
+/verify whether the cited experiments actually support this conclusion
 /shop-board dollskill xs, xxs, cutie stuff only — the whole store as one picking board
 /list-open-work — my open MRs/PRs in this repo, with tickets
 /triage <issues> — investigate against main, deduplicate, and give a verdict
@@ -69,6 +71,19 @@ target repository's test runner rather than assuming one project's commands.
 During authorized fix-and-ship work, low-risk PRs are set to rebase auto-merge
 when opened. Changes with plausible UI/UX, feature, or core regressions stay
 manual; existing checks and review requirements still apply.
+
+## Research and verification
+
+[`research`](skills/research/SKILL.md) handles quick lookups, literature
+reviews, implementation reuse and evidence checks in one workflow.
+[`verify`](skills/verify/SKILL.md) also works independently for a claim,
+citation or observable software outcome. Install the complete skill directories.
+
+The optional [paper lookup](skills/research/references/papers.md) queries
+arXiv, OpenAlex and Crossref from the CLI or a read-only local MCP server.
+Use native web and forge search or [Exa](https://exa.ai/mcp) for public
+prior art. The [private library](skills/research/references/memory.md) stores
+Markdown outside the repository. No account is required for the bundled CLI.
 
 ## Always-on defaults
 

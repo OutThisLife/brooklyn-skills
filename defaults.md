@@ -86,7 +86,10 @@ the baseline that stops you from re-teaching the same things every session.
   people do", look it up. The project's own documents of record come first
   (tickets, PRD, Figma, `plans/`, git history, vendored source), then prior art
   on GitHub, arXiv, and vendor docs. Cite URLs and mark anything unverified.
-  (→ `research`)
+  Use `research` for quick checks, deep dives, papers and implementation
+  reuse. Use `verify` for an independent check of claims, citations or
+  outcomes. Reuse private findings across sessions and save substantial
+  results only where writing is allowed.
 - Don't be lazy. Finish the whole set that was asked for — every item, every
   dirty file, every unresolved review thread — not a timid subset of it.
 - Don't act on assumed scope. Report only the work actually requested and done,
