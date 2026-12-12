@@ -1,0 +1,93 @@
+#!/usr/bin/env -S uv run --quiet --script
+# /// script
+# requires-python = ">=3.11"
+# dependencies = ["fal-client>=0.7", "httpx"]
+# ///
+"""fal-gen: run any fal.ai model from the shell. Auth is FAL_KEY (or FAL_KEY_ID + FAL_KEY_SECRET).
+
+  fal-gen search <words>                    endpoints matching the words
+  fal-gen price <endpoint>                  unit price in USD (also checks the key)
+  fal-gen run <endpoint> [-p PROMPT] [k=v ...] [--json '{...}'] [-o DIR] [--dry-run]
+  fal-gen get <endpoint> <request_id> [-o DIR]   recover a submitted request
+
+k=v values parse as JSON when they can (n=4, enable_safety_checker=false, image_size='{"width":1024,"height":1024}').
+A value naming a local file is uploaded and replaced by its fal URL, also inside JSON lists.
+Outputs (every URL in the result) download into DIR (default ./fal-out) beside <request_id>.json.
+"""
+import json, os, sys, time, argparse, pathlib, httpx, fal_client
+
+API = "https://api.fal.ai/v1"
+
+def key():
+    k = os.environ.get("FAL_KEY") or (os.environ.get("FAL_KEY_ID") and f"{os.environ['FAL_KEY_ID']}:{os.environ.get('FAL_KEY_SECRET','')}")
+    if not k: sys.exit("fal-gen: FAL_KEY is not set (it lives in chezmoi dot_zsh.d/40-secrets.zsh)")
+    return k
+
+def platform(path, **params):
+    r = httpx.get(f"{API}{path}", params=params, headers={"Authorization": f"Key {key()}"}, timeout=30)
+    r.raise_for_status(); return r.json()
+
+def value(v):
+    try: v = json.loads(v)
+    except ValueError: pass
+    return upload(v)
+
+def upload(v):
+    if isinstance(v, list): return [upload(x) for x in v]
+    if isinstance(v, dict): return {k: upload(x) for k, x in v.items()}
+    if isinstance(v, str) and len(v) < 1024 and os.path.isfile(os.path.expanduser(v)):
+        print(f"upload {v}", file=sys.stderr); return fal_client.upload_file(os.path.expanduser(v))
+    return v
+
+def urls(o):
+    if isinstance(o, dict):
+        for k, x in o.items():
+            if k == "url" and isinstance(x, str) and x.startswith("http"): yield x, o.get("file_name")
+            else: yield from urls(x)
+    elif isinstance(o, list):
+        for x in o: yield from urls(x)
+
+def save(endpoint, rid, result, out, args=None, took=None):
+    out = pathlib.Path(out).expanduser(); out.mkdir(parents=True, exist_ok=True)
+    stem = endpoint.replace("/", "_")
+    files = []
+    for i, (u, name) in enumerate(urls(result)):
+        ext = pathlib.Path(name or u.split("?")[0]).suffix or ".bin"
+        p = out / f"{stem}-{rid[:8]}-{i}{ext}"
+        p.write_bytes(httpx.get(u, timeout=300, follow_redirects=True).content); files.append(str(p))
+    (out / f"{stem}-{rid[:8]}.json").write_text(json.dumps({"endpoint": endpoint, "request_id": rid, "arguments": args, "seconds": took, "files": files, "result": result}, indent=2))
+    print(json.dumps({"request_id": rid, "files": files, "seconds": took}, indent=2))
+
+def main():
+    ap = argparse.ArgumentParser(prog="fal-gen", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    s = sub.add_parser("search"); s.add_argument("words", nargs="+")
+    pr = sub.add_parser("price"); pr.add_argument("endpoint")
+    r = sub.add_parser("run"); r.add_argument("endpoint"); r.add_argument("kv", nargs="*")
+    r.add_argument("-p", "--prompt"); r.add_argument("--json", default="{}"); r.add_argument("-o", "--out", default="fal-out")
+    r.add_argument("--dry-run", action="store_true")
+    g = sub.add_parser("get"); g.add_argument("endpoint"); g.add_argument("request_id"); g.add_argument("-o", "--out", default="fal-out")
+    a = ap.parse_args(); key()
+
+    if a.cmd == "search":
+        for m in platform("/models", q=" ".join(a.words), limit=25).get("models", []):
+            md = m.get("metadata", {}); print(f"{m['endpoint_id']:<52} {md.get('category','')}  {md.get('display_name','')}")
+    elif a.cmd == "price":
+        for p in platform("/models/pricing", endpoint_id=a.endpoint).get("prices", []):
+            print(f"{p['endpoint_id']}: ${p['unit_price']} per {p['unit']}")
+    elif a.cmd == "get":
+        save(a.endpoint, a.request_id, fal_client.result(a.endpoint, a.request_id), a.out)
+    else:
+        args = upload(json.loads(a.json))
+        if a.prompt: args["prompt"] = a.prompt
+        for kv in a.kv:
+            k, _, v = kv.partition("="); args[k] = value(v)
+        if a.dry_run: print(json.dumps({"endpoint": a.endpoint, "arguments": args}, indent=2)); return
+        h = fal_client.submit(a.endpoint, arguments=args)
+        print(f"submitted {h.request_id} (recover: fal-gen get {a.endpoint} {h.request_id})", file=sys.stderr)
+        t = time.time()
+        for ev in h.iter_events(with_logs=True):
+            for log in getattr(ev, "logs", None) or []: print(f"  {log.get('message','')}", file=sys.stderr)
+        save(a.endpoint, h.request_id, h.get(), a.out, args, round(time.time() - t, 1))
+
+if __name__ == "__main__": main()
