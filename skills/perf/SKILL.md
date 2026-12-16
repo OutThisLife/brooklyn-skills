@@ -23,6 +23,17 @@ one fits.
 4. Re-measure. Record before/after in the PR title/description.
 5. Ship in topical commits (`pr-update`), `clean`, keep CI green.
 
+## Native macOS animation
+
+- Start with the repo's own runner and its doc (Goop: `docs/animation-performance.md`, `scripts/frame-pace.py`). Use raw Instruments only for what it doesn't capture.
+- Measure the hitch time ratio (ms late per second) inside a marked window, not fps. Apple's bands: ≤10 good, ≤25 warning, >25 critical. Tag each hitch: app late (main thread, SwiftUI, CA commit) or render server/GPU late. Core Animation FPS isn't available on macOS.
+- Mark the window with `OSSignposter(subsystem:, category: .pointsOfInterest)` `beginAnimationInterval`/`endInterval`.
+- Record on a visible window, attached by pid (never to the user's installed app), with the Blank template and only the instruments you need: `xcrun xctrace record --template Blank --instrument Hitches --instrument 'Points of Interest' [--instrument SwiftUI|'Time Profiler'|Hangs] --attach <pid> --time-limit 4s --no-prompt --output <file>`. The stock Animation Hitches template can hang on stop under load.
+- Export `--toc` first; table names change between Xcode versions. Then one table at a time: `xctrace export --input <trace> --xpath '/trace-toc/run[@number="1"]/data/table[@schema="hitches"]'`. Useful schemas: `hitches*`, `swiftui-updates`, `swiftui-causes`, `potential-hangs`.
+- For cause, pair the SwiftUI instrument (long body updates, update counts) with Time Profiler. Processor Trace (M4+) catches per-frame costs sampling misses; Metal System Trace or `MTL_HUD_ENABLED=1` for Metal views only.
+- Check the usual SwiftUI suspects first: a `TimelineView` per row, an FFI or model call per frame in `body`, fast-changing environment values, a SwiftUI fallback row mounted mid-animation where neighbours draw natively. A short UI flourish that must survive a busy main thread belongs in a Core Animation animation (sampled once from the source curve), not a per-frame callback.
+- xctrace is slow and noisy under load (a 2 s capture can take minutes). Check `uptime` and label numbers taken under load as rough.
+
 ## Live Electron / hgui
 
 - Attach to the existing renderer with the repository's CDP helper and exact dev-server URL; preserve tabs, drafts and running agents. Keep source edits in the worktree and save reversible live injections outside the app's Tailwind source scan.
