@@ -90,6 +90,10 @@ the baseline that stops you from re-teaching the same things every session.
   reuse. Use `verify` for an independent check of claims, citations or
   outcomes. Reuse private findings across sessions and save substantial
   results only where writing is allowed.
+- For substantial research, work backward from the decision. Track essential
+  claims, reuse failed attempts and prioritize tests that could change the
+  answer. Give parallel agents distinct questions when useful and authorized.
+  Verify the hardest inference independently. Keep simple lookups brief.
 - Don't be lazy. Finish the whole set that was asked for — every item, every
   dirty file, every unresolved review thread — not a timid subset of it.
 - Don't act on assumed scope. Report only the work actually requested and done,

@@ -13,6 +13,13 @@ For a standalone question or read-only audit, report findings without edits.
 For a check on authorized work, fix gaps within scope, update affected docs
 and repeat the check. Preserve the user's constraints on tests and changes.
 
+For a multi-step argument, work back from the exact conclusion. Check the
+hardest inference first. Try a counterexample or independent reconstruction
+without relying on the proposed solution. Check that evidence from different
+steps concerns compatible subjects, versions, populations and conditions.
+Flag any premise that already assumes the effect under investigation.
+Keep a simple verification proportional to the question.
+
 1. Separate checkable claims from interpretation. Prioritize claims that could
    change the decision. Include the version, population, environment or date.
 2. Reopen the original source independently. Compare the exact passage,
