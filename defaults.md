@@ -94,6 +94,14 @@ the baseline that stops you from re-teaching the same things every session.
   claims, reuse failed attempts and prioritize tests that could change the
   answer. Give parallel agents distinct questions when useful and authorized.
   Verify the hardest inference independently. Keep simple lookups brief.
+- Proactive delegation & architecture defaults: When an ask spans 2+ independent
+  areas, an audit, or research + build, spawn read-only subagents in parallel up
+  front instead of working serially or waiting to be asked. Keep writes
+  single-threaded or worktree-isolated, and skip subagents on quick single-step
+  tasks. Default to KISS/DRY, clear factories/adapters/middlewares, explicit side
+  effects at the edges, deleting dead/replaced paths cleanly, and scoped checks
+  using existing caches. Never invent problems or nitpick to look busy ("clean,
+  nothing to fix" is a valid outcome).
 - Don't be lazy. Finish the whole set that was asked for — every item, every
   dirty file, every unresolved review thread — not a timid subset of it.
 - Don't act on assumed scope. Report only the work actually requested and done,

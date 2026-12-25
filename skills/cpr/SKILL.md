@@ -16,13 +16,18 @@ their contents.
 
 ## Steps
 
-1. **Clean** (`clean`). Re-read the diff, cut dead code and debug logging,
+1. **Co-review gate (nontrivial diffs).** If the diff touches 3+ code files or
+   core/runtime logic (skip docs, renames, and generated files), spawn one
+   read-only `reviewer` subagent on `git diff <base>...HEAD` to check for real
+   bugs, regressions, missed callers, and KISS/DRY boundary issues. "Clean,
+   nothing to fix" is a valid outcome; act only on verified findings.
+2. **Clean** (`clean`). Re-read the diff, cut dead code and debug logging,
    extend existing helpers instead of paralleling them, match neighboring
    style. Polish only — this is not a test/tsc/lint run.
-2. **Shape + publish** (`pr-update`). Topical commits, title and body that
+3. **Shape + publish** (`pr-update`). Topical commits, title and body that
    describe the change as a whole, media in an existing body preserved
    verbatim, prose through `no-tropes`.
-3. End with the PR/MR as a markdown link — number **and** full forge URL.
+4. End with the PR/MR as a markdown link — number **and** full forge URL.
 
 ## Order matters
 
