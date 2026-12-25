@@ -27,7 +27,10 @@ their contents.
 3. **Shape + publish** (`pr-update`). Topical commits, title and body that
    describe the change as a whole, media in an existing body preserved
    verbatim, prose through `no-tropes`.
-4. End with the PR/MR as a markdown link — number **and** full forge URL.
+4. End with the PR/MR as a markdown link — number **and** full forge URL —
+   plus a plain 2-3 line gut-check for nontrivial changes (what was exercised
+   end-to-end vs only unit-tested/inferred, and any real spot worth watching,
+   or "feels solid"; never invent caveats or fake percentages).
 
 ## Order matters
 

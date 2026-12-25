@@ -102,6 +102,10 @@ the baseline that stops you from re-teaching the same things every session.
   effects at the edges, deleting dead/replaced paths cleanly, and scoped checks
   using existing caches. Never invent problems or nitpick to look busy ("clean,
   nothing to fix" is a valid outcome).
+- After an intensive work cycle (multi-file build, refactor, subagent sweep, or
+  PR handoff; skip quick turns), close with a plain 2-3 line gut-check: what was
+  verified end-to-end vs only unit-tested/inferred, and 1-2 real spots worth
+  watching (or say it feels solid; never invent caveats or fake percentages).
 - Don't be lazy. Finish the whole set that was asked for — every item, every
   dirty file, every unresolved review thread — not a timid subset of it.
 - Don't act on assumed scope. Report only the work actually requested and done,
