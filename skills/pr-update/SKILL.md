@@ -20,10 +20,13 @@ as it is now. Do not strip media from an existing description.
 2. Detect an existing PR/MR for this branch (`gh pr view` / `glab mr view`).
    - **None** → create (push upstream with `-u` if needed).
    - **Exists** → edit title + body in place. Do not open a duplicate.
-3. Draft a title and body from **all** commits/files in the PR, not one commit.
-4. If updating: fetch the current body **first**. Preserve every media item
-   exactly (see below). Then rewrite text so Summary / Test plan (or the
-   repo's usual sections) stay accurate.
+3. Read the repository's PR or MR template before drafting, including when
+   supplying the body through a CLI or API. Check the target branch for templates
+   in `.github/`, `docs/`, the root or `.gitlab/merge_request_templates/`.
+   Use the applicable template and follow local instructions. Describe the
+   full diff across all commits.
+4. For updates, fetch the current body first. Preserve all media exactly
+   (see below) and keep still-relevant context.
 5. Apply with `gh pr create` / `gh pr edit` (or `glab` equivalents).
 6. End with the PR/MR as a markdown link — the number **and** the full forge
    URL (`[#123](https://github.com/org/repo/pull/123)`, GitLab `!` equivalent).
@@ -33,14 +36,20 @@ as it is now. Do not strip media from an existing description.
 ## Title + body
 
 - Title: concise, why-focused; match repo PR style when obvious.
-- Body: use the repo's template when one exists; otherwise:
+- Give reviewers a concrete before and after and explain why the change was
+  needed. Group larger changes by feature. Use an example, measurement or
+  visual when it clarifies the result. Keep small fixes short.
+- If the repository has no template, use these prompts and omit empty sections:
 
 ```markdown
-## Summary
-<1-3 bullets of what changed and why>
+## Change
+What happened before, what happens now, and why?
 
-## Test plan
-- [ ] <concrete checks>
+## Implementation
+Which decision or tradeoff would be hard to recover from the diff?
+
+## Verification
+How can a reviewer try it? What did you run and observe? What remains unverified?
 ```
 
 - Run the prose through `no-tropes` before publishing.
