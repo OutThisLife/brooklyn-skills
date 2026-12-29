@@ -4,7 +4,8 @@ description: >-
   Clear everything blocking an existing PR/MR from merging — rebase onto the
   default branch, get CI green, and resolve review threads (Copilot and human).
   Use for "rebase on main", "make CI green", "fix CI/CD", "address the reviews",
-  "address Copilot", "review-loop", or "get this mergeable".
+  "address Copilot", "review-loop", "get this mergeable", "babysit", "watch
+  this PR", or "keep an eye on CI".
 ---
 
 # PR Ready
@@ -32,6 +33,27 @@ No feature work. No drive-bys.
 - Distinguish a V8 heap-limit abort from a container OOM before changing CI resources. Measure the failing typecheck with the supported runtime and extended diagnostics, then verify a bounded heap override scoped to that job; keep the typecheck enabled.
 - Reproduce repository-wide duplicate scans against a tracked `git archive` snapshot, not a working tree full of local build output. Attribute clones before changing configuration. Machine-generated API artifacts should be regenerated and drift-checked, not manually deduplicated; preserve the authored-code threshold when excluding those artifacts.
 - Verify the package script's actual scope before calling a run the full backend suite. A package's `test` script may run unit tests only, while `exec jest --runInBand` exercises every configured Jest project. Require the completed project/suite summary, not a partial log.
+
+## CI quirks
+
+- CI never started → kick it: `git commit --allow-empty -m "chore: kick CI" && git push`.
+- Flake or infra red → rerun the failed jobs until green. Note the flake in one line with the run link.
+- `gh run rerun` refusing with "already running" → cancel the run first, then rerun.
+- A cancelled run showing "no checks reported" is pending, not red. Wait for it to re-report before calling it either way.
+- Rollup gates ("All required checks pass") go red because a leaf did. Diagnose the leaf failure, never the gate.
+
+## Watching ("babysit")
+
+Being asked to babysit or watch a PR is the ask to poll. Report state changes only, with no heartbeats.
+
+1. Snapshot: `gh pr view <N> --json state,mergeable,mergeStateStatus,reviewDecision,statusCheckRollup,autoMergeRequest` plus `gh pr checks <N>`.
+2. Poll inside bounded shell loops (a single `for` with `sleep 30` to `60` between iterations), not one message per check. Keep watcher scripts, logs and state outside disposable worktrees, and use a stable working directory: other sessions may remove a merged PR's worktree while its watcher is running. If a watcher fails, recheck the service directly and resume only the remainder of the original deadline. A failed monitor is not a failed deployment.
+3. Handle whatever turns up with the sections here (red CI, quirks, new review threads), then resume on the new SHA. A push or rerun is progress, not an exit.
+4. Stop when it's merged, or when every check is green with no unresolved threads. Include reruns, kicks and fixes pushed in the wrap-up.
+
+## Merging
+
+Arm automerge only when the user explicitly asks to merge or enable automerge. "Make CI green", "babysit" and "watch it" authorize checks and repairs, not merging.
 
 ## Interrupted repairs
 

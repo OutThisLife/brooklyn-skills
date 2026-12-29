@@ -53,7 +53,7 @@ the baseline that stops you from re-teaching the same things every session.
   known upstream flake, say so with the run link. (→ `pr-ready`)
 - "Babysit" / "watch it" after a handoff means stay on the PR until it's green
   or merged — poll checks, kick stalled CI, rerun flakes — reporting state
-  changes only, and merging only when asked. (→ `babysit`)
+  changes only, and merging only when asked. (→ `pr-ready`)
 - **ALWAYS link PR/MR numbers.** In chat, comments, summaries, and tweets: never
   bare `#123`, `PR 123`, or `MR !123`. Use a markdown link with the full forge
   URL, e.g. `[#123](https://github.com/org/repo/pull/123)` /
@@ -82,13 +82,17 @@ the baseline that stops you from re-teaching the same things every session.
   claims, reuse failed attempts and prioritize tests that could change the
   answer. Give parallel agents distinct questions when useful and authorized.
   Verify the hardest inference independently. Keep simple lookups brief.
-- Proactive delegation & architecture defaults: When an ask spans 2+ independent
+- Write the least code that fully solves the request. Reuse what exists and
+  delete what it replaces. Change only what it needs: no unrequested options,
+  abstractions, docs or files.
+- Use the smallest check that proves the change, then stop. No extra tests,
+  benchmarks or test sessions the user didn't ask for. Bug fixes still get
+  reproduced, and the repo's required checks still run before shipping.
+- When an ask spans 2+ independent
   areas, an audit, or research + build, spawn read-only subagents in parallel up
   front instead of working serially or waiting to be asked. Keep writes
   single-threaded or worktree-isolated, and skip subagents on quick single-step
-  tasks. Default to KISS/DRY, clear factories/adapters/middlewares, explicit side
-  effects at the edges, deleting dead/replaced paths cleanly, and scoped checks
-  using existing caches. Never invent problems or nitpick to look busy ("clean,
+  tasks. Never invent problems or nitpick to look busy ("clean,
   nothing to fix" is a valid outcome).
 - After an intensive work cycle (multi-file build, refactor, subagent sweep, or
   PR handoff; skip quick turns), close with a plain 2-3 line gut-check: what was
