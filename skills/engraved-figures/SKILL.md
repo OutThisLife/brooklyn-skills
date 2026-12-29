@@ -14,6 +14,8 @@ Scientific drawing carries the composition: fine wireframes, stippled points, cl
 - **Illustrative poster or standalone art:** use the available image-generation workflow when a raster illustration is requested. Scientific geometry can serve as a metaphor, clearly labeled schematic. A torus does not establish a storage topology; a landscape is not measured performance. Read [poster and redaction direction](references/poster-direction.md).
 - **Interactive or animated composition:** use actual geometry in the requested renderer. Preserve the approved page, typography and camera composition. Agree the meaningful behavior from the request: rotating a form, scrubbing a time slice, following a path, selecting a neighborhood. Keep text stationary and readable. Add motion controls and respect reduced motion. Animation and export workflows remain separate from this visual style.
 
+For a whole paper (prose, tables, numbering, sources and a PDF build around the figures), read [a whole paper](references/paper.md).
+
 Honor the user's requested medium. Do not turn a request for an image into a website, a paper into an animation, or a diagram into a new product interface.
 
 ## Visual grammar
