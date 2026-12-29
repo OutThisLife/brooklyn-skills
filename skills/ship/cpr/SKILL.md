@@ -40,7 +40,7 @@ exists.
 
 ## Stop conditions
 
-- UI work: don't start until the user likes the UI (`ui-only`).
+- UI work: don't start until the user likes the UI.
 - Nothing to clean is a valid outcome — say so in one line and move on.
 - Don't stall on a clean pass. If polish keeps expanding, that's scope creep;
   ship the narrow version.

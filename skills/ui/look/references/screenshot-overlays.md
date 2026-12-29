@@ -1,6 +1,6 @@
 # Dimension-matched screenshot overlays
 
-Use this procedure for the reference-comparison step of `visual-verify`.
+Use this procedure for the reference-comparison step of `look`.
 The tools require Python and Pillow; paths below are relative to the skill root.
 
 ## Establish the capture contract
@@ -88,7 +88,7 @@ both images together without changing their coordinates or the product.
   than pixel matches.
 
 Return clean actual captures, overlay evidence, provenance and the specific
-remaining/accepted deltas to the main `visual-verify` handoff. A blocked login
+remaining/accepted deltas to the main `look` handoff. A blocked login
 or export leaves that state unverified.
 
 ## Utility self-check

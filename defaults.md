@@ -16,9 +16,9 @@ the baseline that stops you from re-teaching the same things every session.
 ### UI / visual work
 - Changing how something looks or behaves? Iterate on the UI first. Don't run
   tsc / lint / typecheck / build / format, full test suites, commit, push, or
-  open a PR until the user says they like it. (→ `ui-only`)
+  open a PR until the user says they like it. Follow the user's UI or taste skill, if installed.
 - Reuse the app's existing primitives, components, and design tokens. Never build
-  a parallel UI kit. (→ `ui-system`)
+  a parallel UI kit.
 - No decorative UI fluff: no badge, pill, status dot, eyebrow label, sparkle,
   gradient text or nested card the user didn't ask for.
 - Don't start a dev server the user is already running — assume it's up.

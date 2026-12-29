@@ -20,7 +20,7 @@ This skill is agent- and repository-independent. Use the host agent's available 
 - **Bare `/triage` is investigate + verdict first**, like `pr-triage`. No forge writes, implementation, commits, or pushes until authorized. Behavioral probes in disposable worktrees are allowed.
 - **“Fix”, “ship”, “execute”, or “go” authorizes the agreed implementation/publishing scope.** Authorization for an entire triage-and-fix sweep carries through without asking per issue. A fix-only request does not authorize unrelated closures. “Audit”, “recommendations only”, and explicit restrictions override execution defaults.
 - Establish repository, selected issues, authority, and reviewed base once. Infer the current repo when unambiguous; ask only for genuinely missing scope. An unspecified `/triage` does not authorize sweeping every repo.
-- **An authorized fix-and-ship run includes rebase auto-merge for eligible low-risk PRs**, enabled when they open under the gate below; do not ask again per PR. Risky or uncertain changes require separate merge authorization. Explicit no-merge/review-only instructions override this default. UI changes still require visual approval before checks/commits/publishing under `ui-only`.
+- **An authorized fix-and-ship run includes rebase auto-merge for eligible low-risk PRs**, enabled when they open under the gate below; do not ask again per PR. Risky or uncertain changes require separate merge authorization. Explicit no-merge/review-only instructions override this default. UI changes still require visual approval before checks/commits/publishing.
 - No auto-closure for age, popularity, speculative product taste, or failed local setup. Apply the repository's contribution/closure policy. Security reports follow private disclosure policy, not public reproduction comments.
 
 ## 1. Establish the evidence base
@@ -88,7 +88,7 @@ Return a concise cluster verdict, evidence, and action. Investigate-only stops h
    - **Open findings:** a reviewer's concrete repro stays open until it gets a reply citing the fix. A later push doesn't answer it.
    Write the answers into the PR body. Any unanswered question keeps auto-merge off.
 7. Respect unresolved lead-maintainer decisions. If a source PR has independent work outside this fix, preserve/split its ownership; never close it wholesale while discarding that work. Surface genuine scope conflicts before substantial implementation.
-8. Respect `ui-only` approval gates and `ui-system` primitives. After approval, run relevant checks, record actual results, and inspect the final diff for unrelated deletions/reverts.
+8. For UI changes, get visual approval first, reuse the app's primitives, and follow the user's UI or taste skill, if installed. After approval, run relevant checks, record actual results, and inspect the final diff for unrelated deletions/reverts.
 
 **Gate:** complete cluster coverage, side effects answered, credit, real verification; no hidden unowned residual.
 

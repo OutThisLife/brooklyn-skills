@@ -53,7 +53,8 @@ Behaviour stays the same: outputs, errors, ordering. Never trim validation at a
 trust boundary, data-loss protection, security checks or accessibility to make
 code shorter. Clear beats clever when they disagree.
 
-UI work: only after they like the UI (`ui-only`). Use `ui-system` for primitives.
+UI work: only after they like the UI. Reuse the app's primitives, and follow the
+user's UI or taste skill, if installed.
 
 ## Don't
 

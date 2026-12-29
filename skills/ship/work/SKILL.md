@@ -102,7 +102,7 @@ how siblings handle `node_modules` / `.venv` / symlinks.
   only: no builds or tests. The main agent combines them, then builds and tests
   once. Do single-step fixes directly.
 - Default to pnpm for JavaScript package commands and install examples when the repository supports it. Respect an existing different package-manager/lockfile contract rather than introducing a second lockfile.
-- UI → `ui-only` + `ui-system`. Tests → whatever the repo uses.
+- UI → the user's UI or taste skill, if installed, then `look`. Tests → whatever the repo uses.
 - When handing off, tell the user the worktree path and how to run it.
 - Ship → `cpr`.
 - Cleaning up → offer to remove worktrees whose branch is already merged.

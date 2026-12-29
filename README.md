@@ -49,7 +49,7 @@ please /clean your work and then /pr-update
 /pr-ready — CI is red and Copilot left three threads
 /pr-ready — babysit it to green, rerun the flake, ping me on changes
 /audit-only: why does the session cache miss on cold start?
-/ui-only while we get the settings panel looking right, then /visual-verify
+get the settings panel looking right, then /look at it in light and dark
 /engraved-figures — turn this material into a monochrome scientific plate
 /modern-web-guidance before this dialog — native platform patterns first, with fallbacks
 /research how others resume interrupted uploads, including code we can reuse
@@ -67,8 +67,8 @@ runs them without being asked, like `clean` before any PR handoff.
 
 `triage` is agent- and repository-independent. Install its whole directory,
 including `references/batches.md`. Its fix-and-ship path uses the companion
-skills `work`, `cpr`, `clean`, `pr-update`, `pr-ready`, `humanizer`, `ui-only`,
-and `ui-system`; include those when installing it on its own. It discovers the
+skills `work`, `cpr`, `clean`, `pr-update`, `pr-ready`, and
+`humanizer`; include those when installing it on its own. It discovers the
 target repository's test runner rather than assuming one project's commands.
 During authorized fix-and-ship work, low-risk PRs are set to rebase auto-merge
 when opened. Changes with plausible UI/UX, feature, or core regressions stay
@@ -99,7 +99,7 @@ points to.
 
 - `ship/` (from a fresh worktree to a merged PR): [`work`](skills/ship/work/SKILL.md), [`clean`](skills/ship/clean/SKILL.md), [`cpr`](skills/ship/cpr/SKILL.md), [`pr-update`](skills/ship/pr-update/SKILL.md), [`pr-ready`](skills/ship/pr-ready/SKILL.md), [`stacked-pr`](skills/ship/stacked-pr/SKILL.md), [`ticket-ship`](skills/ship/ticket-ship/SKILL.md), [`list-open-work`](skills/ship/list-open-work/SKILL.md)
 - `maintain/` (other people's issues and PRs): [`triage`](skills/maintain/triage/SKILL.md), [`pr-triage`](skills/maintain/pr-triage/SKILL.md)
-- `ui/` (building and checking interfaces): [`ui-only`](skills/ui/ui-only/SKILL.md), [`ui-system`](skills/ui/ui-system/SKILL.md), [`visual-verify`](skills/ui/visual-verify/SKILL.md), [`modern-web-guidance`](skills/ui/modern-web-guidance/SKILL.md)
+- `ui/` (building and checking interfaces): [`look`](skills/ui/look/SKILL.md), [`modern-web-guidance`](skills/ui/modern-web-guidance/SKILL.md)
 - `art/` (figures): [`engraved-figures`](skills/art/engraved-figures/SKILL.md)
 - `think/` (understanding, looking things up, checking): [`intent-first`](skills/think/intent-first/SKILL.md), [`research`](skills/think/research/SKILL.md), [`verify`](skills/think/verify/SKILL.md), [`audit-only`](skills/think/audit-only/SKILL.md)
 - `system/` (speed and the Mac itself): [`perf`](skills/system/perf/SKILL.md), [`free-disk-space`](skills/system/free-disk-space/SKILL.md), [`notarize-mac`](skills/system/notarize-mac/SKILL.md)
