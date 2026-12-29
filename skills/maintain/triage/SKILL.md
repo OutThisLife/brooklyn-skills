@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Use when triaging issues as a maintainer.
+description: Triage a repo's issues as its maintainer, from evidence to verdict to one fix per root cause. Use for /triage with issue links, numbers or a query, backlog sweeps, duplicate hunts, and "is this already fixed".
 ---
 
 # Issue Triage

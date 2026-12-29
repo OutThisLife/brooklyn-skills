@@ -81,7 +81,7 @@ gh pr checks <N>
 gh api repos/{owner}/{repo}/pulls/<N>/comments --jq '.[] | {user:.user.login,path,line,body:(.body[:200])}'
 gh api repos/{owner}/{repo}/pulls/<N>/reviews  --jq '.[] | {user:.user.login,state,body:(.body[:200])}'
 gh api repos/{owner}/{repo}/pulls/<N>/comments -f body='…' -F in_reply_to=<comment_id>
-gh pr edit <N> --add-reviewer copilot   # if that's what the repo uses
+gh pr edit <N> --add-reviewer "@copilot"   # if that's what the repo uses
 
 # GitLab
 glab mr view <N>

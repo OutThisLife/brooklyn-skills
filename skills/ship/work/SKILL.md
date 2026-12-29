@@ -86,8 +86,6 @@ cd "$parent/$(basename "$repo")-<short>"
 Reuse a matching worktree/branch if one already exists — don't duplicate. Match
 how siblings handle `node_modules` / `.venv` / symlinks.
 
-- Never `git stash` in a worktree while other agents run: the stash list is shared repo-wide, so a pop can grab another worker's WIP. Commit WIP instead.
-
 ## Then
 
 - Do the task in the worktree; never in the primary checkout, and never in
@@ -97,7 +95,7 @@ how siblings handle `node_modules` / `.venv` / symlinks.
   against base, copy the file aside (`git show HEAD:<path> > …`) or use a
   throwaway worktree instead.
 - Every worker and subagent gets its own worktree, and the worktree path is in
-  its instructions. Fixes use a `bb/*` branch. Verification, typecheck, and
+  its instructions. Verification, typecheck, and
   tests use a detached worktree at `origin/<default>`. When its lockfile matches
   the primary's, symlink every `node_modules` (root and workspace packages) to
   the primary's; install only on a lock change, after removing those links.

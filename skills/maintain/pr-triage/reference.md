@@ -44,7 +44,7 @@ You're credited via `Co-authored-by`. Thanks for <what they got right>.
 
 ```bash
 # GitHub
-gh pr close <old> --reason "not planned" --comment "Closing in favor of #<new>."
+gh pr close <old> --comment "Closing in favor of #<new>."
 
 # GitLab
 glab mr note <old> -m "Superseded by !<new>."
@@ -114,7 +114,8 @@ Happy to revisit if there's a different repro against latest.
 gh issue close <N> --comment "Fixed by #<pr>."
 
 # GitLab
-glab issue close <N> -m "Fixed by !<mr>."
+glab issue note <N> -m "Fixed by !<mr>."
+glab issue close <N>
 ```
 
 ## Sibling duplicate (same fix class)

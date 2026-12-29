@@ -54,7 +54,7 @@ The tools require Python and Pillow; paths below are relative to the skill root.
   declared deviations and measurements. Reports start UNREVIEWED.
 
 ```sh
-python3 scripts/compare.py ref.png actual.png artifacts/iteration-01 \
+uv run --with pillow python3 scripts/compare.py ref.png actual.png artifacts/iteration-01 \
   --width 1440 --height 900 --root-font 16 \
   --reference-source 'Figma file/node and revision' \
   --actual-source 'Preview route, state and commit' \

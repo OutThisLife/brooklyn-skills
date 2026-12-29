@@ -22,7 +22,9 @@ pipeline or expose credentials.
 3. Run the script from the environment it expects.
 4. Preserve its signing identity, App Store Connect key handling, artifact
    naming, and notarization flow.
-5. Verify the resulting artifact with the script's checks or `spctl`.
+5. Verify the resulting artifact with the script's checks, then
+   `xcrun stapler validate <artifact>` and Gatekeeper: `spctl -a -vv <app>`, or
+   `spctl -a -t open --context context:primary-signature -v <dmg>` for a DMG.
 6. Report the artifact path, size, notarization result, and Gatekeeper result.
 
 Never print private key contents, signing credentials, or secret values.

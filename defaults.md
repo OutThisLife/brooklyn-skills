@@ -19,9 +19,8 @@ the baseline that stops you from re-teaching the same things every session.
   open a PR until the user says they like it. (→ `ui-only`)
 - Reuse the app's existing primitives, components, and design tokens. Never build
   a parallel UI kit. (→ `ui-system`)
-- No decorative UI fluff. If [antislop](https://github.com/miqdadbadjuber/anti-slop)
-  is installed, apply it quietly. If it isn't, don't install it mid-task: add no
-  badge, pill, status dot, eyebrow label or sparkle the user didn't ask for.
+- No decorative UI fluff: no badge, pill, status dot, eyebrow label, sparkle,
+  gradient text or nested card the user didn't ask for.
 - Don't start a dev server the user is already running — assume it's up.
 - Writing or changing web UI, HTML/CSS, or client-side JS? Search the modern web
   guidance first (`npx -y modern-web-guidance@latest search "<2-5 words>"`, then
@@ -47,8 +46,8 @@ the baseline that stops you from re-teaching the same things every session.
   changelog of your steps.
 - Split a PR into topical commits by default; don't dump everything into one
   commit unless asked. (→ `pr-update`)
-- When the work is done, clean and open/refresh the PR in one pass rather than
-  treating them as separate asks. (→ `cpr`)
+- When work on a branch is done, run `cpr` yourself: clean, review, open or
+  refresh the PR. Don't wait to be told. UI waits until the user likes it. (→ `cpr`)
 - CI green and review threads resolved are both part of "done." Don't report a
   task complete while checks are red or threads are open; if a failure is a
   known upstream flake, say so with the run link. (→ `pr-ready`)

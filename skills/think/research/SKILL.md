@@ -1,7 +1,7 @@
 ---
 name: research
 description: >-
-  Investigate questions, verify claims, find prior art and reuse implementations.
+  Investigate questions, find prior art and reuse implementations.
   Use for "look it up", "how do others do this", "steal this pattern", GitHub
   searches, arXiv or literature reviews, deep research, and decisions that
   depend on evidence. Covers quick checks through multi-source investigations.

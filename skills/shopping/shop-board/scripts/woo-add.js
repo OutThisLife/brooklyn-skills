@@ -4,16 +4,17 @@
 // sizes are tried in order (omit for "first in stock"); a product with none of them in stock is skipped.
 (() => {
   const { urls, sizes = [], prefer = null, delayMs = 800 } = window.__add;
-  const sizeRe = /^(xxs|xs|s|m|l|xl|xxl|xxxl|xxxxl|\d+x?l|one size|free size|x-?small|small|medium|large)$/i;
+  const sizeRe = /^(xxs|xs|s|m|l|xl|xxl|xxxl|xxxxl|\d+x?l|(one|free)[ _-]?size|x-?small|small|medium|large)$/i;
   const job = (window.__job = { phase: 'resolving', done: 0, total: urls.length, skipped: [], failed: [] });
   const sleep = ms => new Promise(r => setTimeout(r, ms));
-  const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]/g, '');
+  const spelled = { xxsmall: 'xxs', xsmall: 'xs', extrasmall: 'xs', small: 's', medium: 'm', large: 'l', xlarge: 'xl', extralarge: 'xl', xxlarge: 'xxl', xxxlarge: 'xxxl', '2xl': 'xxl', '3xl': 'xxxl' };
+  const norm = s => { const k = String(s).toLowerCase().replace(/[^a-z0-9]/g, ''); return spelled[k] || k; };
   const rank = v => {
     let s = 0;
     for (const val of Object.values(v.attributes)) {
       const i = sizes.findIndex(z => norm(z) === norm(val));
       if (i >= 0) s += 1000 - i * 10;
-      else if (sizes.length && sizeRe.test(val)) s -= 1000; // a size we don't want
+      else if (sizes.length && (sizeRe.test(val) || sizeRe.test(norm(val)))) s -= 1000; // a size we don't want
       else if (prefer?.test(val)) s += 5;
     }
     return s;

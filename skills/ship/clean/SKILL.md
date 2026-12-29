@@ -23,19 +23,37 @@ each time.
 
 ## Do
 
-1. Re-read your diff. Cut dead code, leftover debug logging, and duplication.
-2. Extend existing helpers — don't parallel-implement.
-3. Match neighboring style (names, imports, file layout, comment density).
-4. Prefer the small sharp version over ceremony.
-5. UI work: only after they like the UI (`ui-only`). Use `ui-system` for
-   primitives.
-6. Refactor forward. A migration lands whole: every caller moved, and the old
-   path, its fallback, its shims and its tests deleted in the same change. If
-   it's too big for one pass, fan it out and land it complete; never ship
+1. **Re-read the whole diff**, uncommitted and untracked files included:
+   `git diff $(git merge-base <base> HEAD)` and `git status`.
+2. **Delete first.** Dead code, debug logging, unused exports and parameters,
+   options nobody passes, tests that only restate the code. The best line is
+   the one that's gone.
+3. **Reuse.** For every new helper, type, constant or style, search the repo,
+   its dependencies and the platform for one that exists. Extend it; don't
+   write a parallel one.
+4. **Fix the shape.** The same logic twice becomes one function. The same
+   `switch` twice becomes one map. A pile of flags becomes one state. A wrapper
+   that only forwards goes. Nested conditionals become early returns. Side
+   effects move to the edges. If a fix is a special case, find the general rule.
+5. **Make it fast where it's free.** No work repeated in a loop or a render, no
+   N+1 calls, no awaiting in sequence what can run together, no copying or
+   allocating on a hot path, no listener or timer left behind. Anything that
+   needs measuring is `perf`.
+6. **Match the neighbours**: names, imports, file layout, comment density.
+   Comments give the constraint in one line, two at most: no history, issue
+   numbers or narration.
+7. **Refactor forward.** A migration lands whole: every caller moved, and the
+   old path, its fallback, its shims and its tests deleted in the same change.
+   If it's too big for one pass, fan it out and land it complete; never ship
    "the rest still go the old way".
-7. On the PR: title/body describe the change as a whole (a short intro), not a
-   changelog of steps. Split into topical commits (`pr-update`), run
-   `humanizer` on the text, and link the PR.
+8. **Read it once more as a stranger.** If a line needs explaining, rename or
+   restructure it. Stop when another pass would only move things around.
+
+Behaviour stays the same: outputs, errors, ordering. Never trim validation at a
+trust boundary, data-loss protection, security checks or accessibility to make
+code shorter. Clear beats clever when they disagree.
+
+UI work: only after they like the UI (`ui-only`). Use `ui-system` for primitives.
 
 ## Don't
 

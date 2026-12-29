@@ -127,12 +127,13 @@ EOF
 )"
 
 # GitHub — update (body from file avoids shell-eating newlines/media)
-gh pr view --json body -q .body > /tmp/pr-body.md
-# …edit /tmp/pr-body.md carefully…
-gh pr edit --title "…" --body-file /tmp/pr-body.md
+body="$(mktemp)"   # unique, so parallel agents never share it
+gh pr view --json body -q .body > "$body"
+# …edit "$body" carefully…
+gh pr edit --title "…" --body-file "$body"
 
 # GitLab
 glab mr view
 glab mr create
-glab mr update <N> --title "…" --description-file /tmp/pr-body.md
+glab mr update <N> --title "…" --description-file "$body"
 ```

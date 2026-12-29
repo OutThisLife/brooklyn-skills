@@ -16,6 +16,16 @@
   const job = (window.__crawl = { phase: 'crawl', pages: 0, items: 0 });
   const strip = u => (u || '').replace(/[?#].*$/, '');
   const seen = new Set(), items = [];
+  // A page's html, or '' once the listing has ended (404). Anything else is retried, then stops the crawl loudly.
+  const get = async url => {
+    for (let k = 0; ; k++) {
+      const r = await fetch(url).catch(() => null);
+      if (r?.ok) return r.text();
+      if (r?.status === 404) return '';
+      if (k === 3) throw new Error(`${url} failed (${r?.status ?? 'network'})`);
+      await new Promise(s => setTimeout(s, 1000 * 2 ** k));
+    }
+  };
   const parse = html => {
     const d = new DOMParser().parseFromString(html, 'text/html'); let added = 0;
     for (const el of d.querySelectorAll(c.card)) {
@@ -30,15 +40,15 @@
     return added;
   };
   (async () => {
-    parse(await (await fetch(c.start)).text()); job.pages = 1;
+    parse(await get(c.start)); job.pages = 1;
     // Past the last page some themes return 404, others a 200 with an empty grid; both end the crawl.
     for (let n = 2; n <= c.maxPages; n += c.parallel) {
-      const texts = await Promise.all(Array.from({ length: c.parallel }, (_, k) => fetch(c.page(n + k)).then(r => (r.ok ? r.text() : '')).catch(() => '')));
+      const texts = await Promise.all(Array.from({ length: c.parallel }, (_, k) => get(c.page(n + k))));
       const added = texts.map(t => (t ? parse(t) : 0));
       job.pages += texts.filter(Boolean).length; job.items = items.length;
       if (added.some(a => a === 0)) break;
     }
     window.__items = items; job.items = items.length; job.phase = 'done';
-  })().catch(e => { job.phase = 'error'; job.error = String(e); });
+  })().catch(e => { window.__items = items; job.items = items.length; job.phase = 'error'; job.error = String(e); });
   return 'crawling…';
 })();

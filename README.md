@@ -126,6 +126,7 @@ the **[BB Workflows](https://gist.github.com/OutThisLife/69e87de53bb37ff85387cb1
 
 MIT licensed, except `skills/ui/modern-web-guidance`, which is the
 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)
-skill copied unmodified under Apache-2.0 (license in that directory). Its guides
-come from the `modern-web-guidance` npm CLI at run time, so only `SKILL.md` needs
-refreshing when upstream changes the workflow.
+skill under Apache-2.0 (license in that directory), changed here to shorten its
+description and its credit step. Its guides come from the `modern-web-guidance`
+npm CLI at run time, so only `SKILL.md` needs refreshing when upstream changes
+the workflow.
