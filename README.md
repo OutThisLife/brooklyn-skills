@@ -29,6 +29,12 @@ Install it alongside them:
 npx skills add blader/humanizer
 ```
 
+For debugging I use Matt Pocock's:
+
+```bash
+npx skills add mattpocock/skills --skill diagnosing-bugs
+```
+
 ## Example prompts
 
 Just name the skill in the sentence. The description in each `SKILL.md` is what
@@ -96,7 +102,7 @@ points to.
 - `ui/` (building and checking interfaces): [`ui-only`](skills/ui/ui-only/SKILL.md), [`ui-system`](skills/ui/ui-system/SKILL.md), [`visual-verify`](skills/ui/visual-verify/SKILL.md), [`modern-web-guidance`](skills/ui/modern-web-guidance/SKILL.md)
 - `art/` (figures): [`engraved-figures`](skills/art/engraved-figures/SKILL.md)
 - `think/` (understanding, looking things up, checking): [`intent-first`](skills/think/intent-first/SKILL.md), [`research`](skills/think/research/SKILL.md), [`verify`](skills/think/verify/SKILL.md), [`audit-only`](skills/think/audit-only/SKILL.md)
-- `system/` (speed, debugging, the Mac itself): [`perf`](skills/system/perf/SKILL.md), [`runtime-debug`](skills/system/runtime-debug/SKILL.md), [`free-disk-space`](skills/system/free-disk-space/SKILL.md), [`notarize-mac`](skills/system/notarize-mac/SKILL.md)
+- `system/` (speed and the Mac itself): [`perf`](skills/system/perf/SKILL.md), [`free-disk-space`](skills/system/free-disk-space/SKILL.md), [`notarize-mac`](skills/system/notarize-mac/SKILL.md)
 - `shopping/` (browsing stores): [`shop-board`](skills/shopping/shop-board/SKILL.md)
 
 The folders are only for browsing. Every skill keeps its own name, and `npx skills add OutThisLife/brooklyn-skills --skill <name>` finds it either way.

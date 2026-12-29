@@ -40,7 +40,7 @@ subsystem) are **one consolidation**, not N salvages.
    author (`Co-authored-by` + `@handle`), and supersede the whole cluster.
 3. Default to consolidation. Only keep PRs separate when the fixes are genuinely
    independent (different bug class, different area, no shared code).
-4. State the grouping up front, e.g. `#68665 + #63590 + #67603 → one super-PR`,
+4. State the grouping up front, e.g. `#12 + #15 + #21 → one super-PR`,
    then run the per-PR loop **within** each group to confirm premises.
 
 Do **not** enumerate one verdict per PR when they share a fix — that's the lazy
@@ -65,25 +65,18 @@ cluster is overreach they have to walk back.
 ## Issue-only closure audits
 
 - Follow the user's issue verdict taxonomy rather than applying PR supersede outcomes. A reachable fix commit is a lead, not proof that the entire issue is solved; read later comments and test the present implementation.
-- Honor explicitly assigned issue numbers even when their PR references appear only in comments; timeline-based batches do not implicitly own them. Only exclude merged-reference issues when the assignment expressly says to. Inspect references in the body and comments as well as timeline cross-references, resolve object and merge state live, and record actual exclusions as skipped rather than solved. A historical, partial, or unrelated merged reference is not resolution evidence.
-- Preserve the reviewed base SHA in machine-readable results. Separate closure candidates, substantively unresolved issues, and skipped ownership cases in totals; inherit labels on skips only with an explicit unassessed qualifier.
-- Distinguish external-repository merges from upstream implementation. Check the referenced repository and `git merge-base --is-ancestor <merge> <reviewed-base>`; exit 128 for an unavailable commit is missing ancestry evidence, never proof of inclusion or exclusion. For oversized PR diffs, recover the issue-relevant patches with paginated `gh api repos/<owner>/<repo>/pulls/<number>/files --paginate --slurp` rather than trusting a truncated file list.
-- Re-enumerate a range-limited catalog independently before writing verdicts, using the exact source/subject merge predicate requested. Assert selected IDs equal reviewed IDs, not just equal counts, and retain later human reports and unresolved acceptance requirements even when a sibling fix merged.
-- For merged-reference issue batches, derive and count the exact selection from both timeline `source` and `subject` objects. Preserve external-repository references: a merged fork/plugin PR is not upstream coverage, and `merge-base` exit 128 means an unavailable object, not a proven non-ancestor.
-- Read reopen events and post-fix reports before proposing closure. GitHub can auto-close from a negated phrase such as “does not fix #N”; a test-only or sibling PR linked that way is not a production fix.
-- For merged-reference issue audits, check the PR's base branch and `git merge-base --is-ancestor <merge-sha> <reviewed-main-sha>` before treating it as landed. Stacked fixes can be marked MERGED into an unlanded feature branch; absent feature code on main is not proof that a pre-merge bug report is resolved. Conversely, inspect current code and its history for later fixes outside the issue timeline so an unrelated reference does not hide an actual resolution.
-- When the desktop Vitest workspace cannot load a missing build plugin, do not install dependencies during a read-only audit. A scratch standalone config can run source-level suites with the app's aliases, React/ReactDOM package resolution and existing setup file, without extending its Vite build config. Label this as alternate-config testing, not packaged Electron verification. Scratch hook probes must execute actual imports, never regex-match source.
 
-## Issue audits with merged cross-references
+## Auditing issues that mention merged PRs
 
-For recommendation-only audits, preserve that boundary: no forge writes, even when a related PR is merged.
+An audit is read-only: no forge writes, even when a related PR is merged. Use the verdicts the user asked for (close or keep open), not the salvage ones.
 
-- Enumerate the full requested issue set programmatically from structured source/subject references; save the input IDs and assert the final reviewed IDs match exactly.
-- Read issue bodies, all comments, and timeline events before treating a merged PR as resolution. Flag reopens and distinguish post-merge reproductions from comments predating the fix.
-- Verify each merge commit is an ancestor of the exact reviewed main SHA, then inspect the current code. A related PR, stale closure trailer, or mitigation is not full acceptance evidence.
-- Separate every reported requirement and later variant. Recommend closure only when all are addressed with high confidence; otherwise name the concrete residual or unverified acceptance case without claiming it still reproduces.
-- Record test commands and actual results, including startup blockers and alternate test configuration. Unit recovery tests do not prove native-app geometry, update-time permissions, or cross-profile end-to-end isolation.
-- Draft closures with complete PR/source URLs and say fixed on main, not released, unless the release artifact was separately verified.
+- Save the exact list of issues before reading. At the end, check the reviewed IDs match it, not just the count.
+- A merged reference is a lead, not proof. Read the whole issue, every comment and any reopen. Compare each requirement, and later contradictions, with the code on the default branch.
+- Check the PR is from this repo, its base branch, and `git merge-base --is-ancestor <merge> <reviewed-base>`. Exit 128 means the commit is missing, not that it didn't land. Forks, sibling products and unlanded feature branches don't count.
+- Read the full PR diff, not only the merge commit, which can be just the last cleanup. Page through `pulls/<N>/files` when the diff is too big.
+- If the reference is irrelevant, look through history for the change that did fix it and cite that one.
+- Test the behaviour when you can. Say what was blocked separately from what passed.
+- Recommend closing only when every requirement is covered. Say "fixed on main", not "released", unless you checked the release.
 
 ## Forge cheatsheet
 
@@ -240,32 +233,6 @@ Run this checklist at the end of each PR/item — don't wait to be reminded:
 - [ ] Any user-facing reply is short and actionable — an optional note, not an essay.
 - [ ] Shipping work is split into topical commits (`pr-update`) and CI is green.
 - [ ] You scoped the whole fix, not a timid subset.
-
-## Merged-reference issue closure audits
-
-When the user requests recommendations only, preserve that boundary: do not perform forge writes.
-
-- Enumerate the exact eligible issue set programmatically and save it before reviewing; validate the final unique reviewed IDs against that selection so large batches cannot silently lose entries.
-- Read the complete issue, comments, reopen events, and merged PR bodies before deciding. Split compound requests into acceptance requirements; a related or explicitly partial PR is not a closure proof.
-- Verify every cited merge is an ancestor of the reviewed main SHA. A merged cross-reference from another repository is not evidence of an upstream landing.
-- Trace the current implementation and exercise focused behavioral tests. Distinguish a causal fix from a merely adjacent merged reference, and cite the actual fixing commit when needed.
-- Keep a report open when post-merge reproductions or unverified required variants remain. Flag reopens explicitly; closure drafts must state the resolved behavior and say main, not released, unless release availability was separately verified.
-
-## Reviewing issues with merged references
-
-- Treat a merged reference as a discovery lead, not completion evidence. Read the full issue and later comments, compare every acceptance requirement with the merged diff and current default-branch code, and preserve explicitly reopened or partially fixed reports.
-- Verify repository identity and merge ancestry before claiming implementation on main. A fork or sibling-product merge does not establish upstream coverage; an unavailable commit object is not proof that a commit is or is not an ancestor.
-- Persist the selected issue IDs before a batch review, then compare the sorted reviewed IDs against a fresh selection in code. Report exact count equality and retain blocked tests separately from passing checks.
-
-## Auditing issues with merged references
-
-- Honor an issue audit's explicit verdict set (for example, close versus keep-open) instead of applying the external-PR salvage taxonomy. Do not perform forge writes in a read-only audit.
-- Select and deduplicate references by full repository-qualified URL, not PR number: a merged fork-only synchronization PR is not an upstream fix. Check each merge SHA against the exact reviewed main SHA.
-- Read the full PR diff with `gh pr diff`, not only `git show <mergeCommit>`: after a rebase merge, GitHub's mergeCommit may identify only the last attribution or cleanup commit. For oversized diffs, inspect issue-relevant files/commits and state the limitation.
-- Compare every original requirement and later reporter contradiction against current code. Partial fixes, reverted changes, broad trackers, and a successful candidate test are not whole-issue closure proof.
-- Trace additional fixes from current source history when a timeline reference is irrelevant; record the newly discovered PR, its ancestry, and behavioral evidence rather than crediting the wrong reference.
-- Execute dependency-light behavior probes when the ordinary runner is blocked, without changing shared dependencies. Report runner blockers separately from actual passing probes; never label a blocked suite as passed.
-- Persist per-item reviews in batches and verify selected IDs equal reviewed IDs before reporting totals. Closure drafts must cite full fix/source URLs and distinguish main coverage from release availability.
 
 ## Hard rules
 
