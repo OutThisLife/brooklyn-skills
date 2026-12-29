@@ -34,9 +34,21 @@ math or a passing test doesn't show how it renders.
 5. Watch motion while it runs: play each changed transition at full speed, then
    slowed down, then interrupt and reverse it. Check where it starts, what jumps,
    and reduced motion. A still can't pass an animation.
-6. If anything is off, keep the debug logging, fix it and capture again. Say
+6. Get fresh eyes, because whoever built it grades it too kindly. Start a new
+   read-only agent and give it the request, the reference, the screenshots or
+   running surface, and the user's taste skill, if installed. Leave out your
+   reasoning and your own verdict. Ask what doesn't match and what looks generic
+   or unfinished, worst first, each with where it is and what it should be.
+   "Nothing" is a valid answer. Skip this for a change to one value, or when you
+   can't start another agent, and say so.
+7. If anything is off, keep the debug logging, fix it and capture again. Judge
+   the critic's points against the reference and the request, and drop the ones
+   that are only its preference. Two rounds of fresh eyes at most. Say
    "done" once every listed state matches or is marked unverified.
-7. Share the clean render and comparison evidence, with the viewport/state,
+8. List the design choices you made that the user didn't ask for, the ones they'd
+   notice, each in one line with what else you considered. Leave the list out if
+   there are none.
+9. Share the clean render and comparison evidence, with the viewport/state,
    measured deltas, approved deviations and unverified states. Keep visual
    parity, functional QA and the user's approval separate.
 
