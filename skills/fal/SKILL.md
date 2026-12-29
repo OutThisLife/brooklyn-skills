@@ -1,6 +1,6 @@
 ---
 name: fal
-description: Run any fal.ai model (image, video, audio, edit, upscale) from the shell with fal-gen. Use when Brooklyn asks for fal, imagegen or videogen through fal, a fal model by name, or a model only fal hosts. Keep Flora work in Flora and BFL work in bfl-cli unless she asks to switch.
+description: Run any fal.ai model (image, video, audio, edit, upscale) from the shell with fal-gen. Use when Brooklyn asks for fal, imagegen or videogen through fal, a fal model by name, or a model only fal hosts. Keep Flora work in Flora unless she asks to switch.
 ---
 
 # fal-gen
