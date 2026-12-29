@@ -36,8 +36,9 @@ as it is now. Do not strip media from an existing description.
 
 - Title: concise, why-focused; match repo PR style when obvious.
 - Give reviewers a concrete before and after and explain why the change was
-  needed. Group larger changes by feature. Use an example, measurement or
-  visual when it clarifies the result. Keep small fixes short.
+  needed. Group larger changes by feature. UI changes get before and
+  after screenshots, or a short video for motion. Elsewhere use an example or
+  measurement when it clarifies the result. Keep small fixes short.
 - If the repository has no template, use these prompts and omit empty sections:
 
 ```markdown
