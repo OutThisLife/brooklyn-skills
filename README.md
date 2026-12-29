@@ -48,6 +48,7 @@ please /clean your work and then /pr-update
 /cpr — same thing in one pass, ends on the PR link
 /pr-ready — CI is red and Copilot left three threads
 /pr-ready — babysit it to green, rerun the flake, ping me on changes
+/release-check — try to break what changed since the last version, then ship or don't ship
 /audit-only: why does the session cache miss on cold start?
 get the settings panel looking right, then /look at it in light and dark
 /engraved-figures — turn this material into a monochrome scientific plate
@@ -97,7 +98,7 @@ points to.
 
 ## Contents
 
-- `ship/` (from a fresh worktree to a merged PR): [`work`](skills/ship/work/SKILL.md), [`clean`](skills/ship/clean/SKILL.md), [`cpr`](skills/ship/cpr/SKILL.md), [`pr-update`](skills/ship/pr-update/SKILL.md), [`pr-ready`](skills/ship/pr-ready/SKILL.md), [`stacked-pr`](skills/ship/stacked-pr/SKILL.md), [`ticket-ship`](skills/ship/ticket-ship/SKILL.md), [`list-open-work`](skills/ship/list-open-work/SKILL.md)
+- `ship/` (from a fresh worktree to a release): [`work`](skills/ship/work/SKILL.md), [`clean`](skills/ship/clean/SKILL.md), [`cpr`](skills/ship/cpr/SKILL.md), [`pr-update`](skills/ship/pr-update/SKILL.md), [`pr-ready`](skills/ship/pr-ready/SKILL.md), [`release-check`](skills/ship/release-check/SKILL.md), [`stacked-pr`](skills/ship/stacked-pr/SKILL.md), [`ticket-ship`](skills/ship/ticket-ship/SKILL.md), [`list-open-work`](skills/ship/list-open-work/SKILL.md)
 - `maintain/` (other people's issues and PRs): [`triage`](skills/maintain/triage/SKILL.md), [`pr-triage`](skills/maintain/pr-triage/SKILL.md)
 - `ui/` (building and checking interfaces): [`look`](skills/ui/look/SKILL.md), [`modern-web-guidance`](skills/ui/modern-web-guidance/SKILL.md)
 - `art/` (figures): [`engraved-figures`](skills/art/engraved-figures/SKILL.md)
