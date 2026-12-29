@@ -48,6 +48,7 @@ please /clean your work and then /pr-update
 /cpr — same thing in one pass, ends on the PR link
 /pr-ready — CI is red and Copilot left three threads
 /pr-ready — babysit it to green, rerun the flake, ping me on changes
+/audit-only: why does the session cache miss on cold start?
 /ui-only while we get the settings panel looking right, then /visual-verify
 /engraved-figures — turn this material into a monochrome scientific plate
 /modern-web-guidance before this dialog — native platform patterns first, with fallbacks
@@ -100,7 +101,8 @@ points to.
 - `maintain/` (other people's issues and PRs): [`triage`](skills/maintain/triage/SKILL.md), [`pr-triage`](skills/maintain/pr-triage/SKILL.md)
 - `ui/` (building and checking interfaces): [`ui-only`](skills/ui/ui-only/SKILL.md), [`ui-system`](skills/ui/ui-system/SKILL.md), [`visual-verify`](skills/ui/visual-verify/SKILL.md), [`modern-web-guidance`](skills/ui/modern-web-guidance/SKILL.md)
 - `art/` (figures): [`engraved-figures`](skills/art/engraved-figures/SKILL.md)
-- `think/` (understanding, looking things up, checking): [`intent-first`](skills/think/intent-first/SKILL.md), [`research`](skills/think/research/SKILL.md), [`verify`](skills/think/verify/SKILL.md)- `system/` (speed and the Mac itself): [`perf`](skills/system/perf/SKILL.md), [`free-disk-space`](skills/system/free-disk-space/SKILL.md), [`notarize-mac`](skills/system/notarize-mac/SKILL.md)
+- `think/` (understanding, looking things up, checking): [`intent-first`](skills/think/intent-first/SKILL.md), [`research`](skills/think/research/SKILL.md), [`verify`](skills/think/verify/SKILL.md), [`audit-only`](skills/think/audit-only/SKILL.md)
+- `system/` (speed and the Mac itself): [`perf`](skills/system/perf/SKILL.md), [`free-disk-space`](skills/system/free-disk-space/SKILL.md), [`notarize-mac`](skills/system/notarize-mac/SKILL.md)
 - `shopping/` (browsing stores): [`shop-board`](skills/shopping/shop-board/SKILL.md)
 
 The folders are only for browsing. Every skill keeps its own name, and `npx skills add OutThisLife/brooklyn-skills --skill <name>` finds it either way.
