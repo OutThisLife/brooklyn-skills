@@ -97,8 +97,7 @@ points to.
 
 ## Contents
 
-- `ship/` (from a fresh worktree to a merged PR and the post about it): [`work`](skills/ship/work/SKILL.md), [`clean`](skills/ship/clean/SKILL.md), [`cpr`](skills/ship/cpr/SKILL.md), [`pr-update`](skills/ship/pr-update/SKILL.md), [`pr-ready`](skills/ship/pr-ready/SKILL.md), [`stacked-pr`](skills/ship/stacked-pr/SKILL.md), [`ticket-ship`](skills/ship/ticket-ship/SKILL.md), [`list-open-work`](skills/ship/list-open-work/SKILL.md), [`draft-tweet`](skills/ship/draft-tweet/SKILL.md)
-- `maintain/` (other people's issues and PRs): [`triage`](skills/maintain/triage/SKILL.md), [`pr-triage`](skills/maintain/pr-triage/SKILL.md)
+- `ship/` (from a fresh worktree to a merged PR): [`work`](skills/ship/work/SKILL.md), [`clean`](skills/ship/clean/SKILL.md), [`cpr`](skills/ship/cpr/SKILL.md), [`pr-update`](skills/ship/pr-update/SKILL.md), [`pr-ready`](skills/ship/pr-ready/SKILL.md), [`stacked-pr`](skills/ship/stacked-pr/SKILL.md), [`ticket-ship`](skills/ship/ticket-ship/SKILL.md), [`list-open-work`](skills/ship/list-open-work/SKILL.md)- `maintain/` (other people's issues and PRs): [`triage`](skills/maintain/triage/SKILL.md), [`pr-triage`](skills/maintain/pr-triage/SKILL.md)
 - `ui/` (building and checking interfaces): [`ui-only`](skills/ui/ui-only/SKILL.md), [`ui-system`](skills/ui/ui-system/SKILL.md), [`visual-verify`](skills/ui/visual-verify/SKILL.md), [`modern-web-guidance`](skills/ui/modern-web-guidance/SKILL.md)
 - `art/` (figures): [`engraved-figures`](skills/art/engraved-figures/SKILL.md)
 - `think/` (understanding, looking things up, checking): [`intent-first`](skills/think/intent-first/SKILL.md), [`research`](skills/think/research/SKILL.md), [`verify`](skills/think/verify/SKILL.md), [`audit-only`](skills/think/audit-only/SKILL.md)
