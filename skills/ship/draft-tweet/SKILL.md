@@ -41,7 +41,7 @@ specifically request stronger style matching.
 - When asked for an example image, look for prior PR/MR artifacts first. Inspect the actual image; a normal screenshot is not overlay evidence. If constructing a demo from it, visibly label deliberate offsets/edits and preserve source provenance. Never present the reconstruction as historical QA.
 - Little/no emoji; no engagement bait
 - One link max if useful
-- Run through `no-tropes`
+- Run through `humanizer`
 
 ## Don't
 

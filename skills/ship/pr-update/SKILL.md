@@ -52,7 +52,7 @@ Which decision or tradeoff would be hard to recover from the diff?
 How can a reviewer try it? What did you run and observe? What remains unverified?
 ```
 
-- Run the prose through `no-tropes` before publishing.
+- Run the prose through `humanizer` before publishing.
 - Do not invent reviewers, labels, or milestone unless asked.
 
 ## Commits

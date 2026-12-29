@@ -35,7 +35,7 @@ each time.
    "the rest still go the old way".
 7. On the PR: title/body describe the change as a whole (a short intro), not a
    changelog of steps. Split into topical commits (`pr-update`), run
-   `no-tropes` on the text, and link the PR.
+   `humanizer` on the text, and link the PR.
 
 ## Don't
 

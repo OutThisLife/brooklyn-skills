@@ -1,6 +1,6 @@
 # Engraved charts and quantitative plates
 
-Inspect [reference-chart.png](examples/reference-chart.png). Regenerate with `scripts/generate-reference-chart.py`. It matches the net-metric charts Brooklyn actually ships: **thin smoothed daily lines per series**, one **heavier combined moving average**, a **shaded intervention band**, a **dashed event marker**, hairline grid, serif title, and a source/disclaimer line.
+Inspect [reference-chart.png](examples/reference-chart.png). Regenerate with `scripts/generate-reference-chart.py`. The style for net-metric charts: **thin smoothed daily lines per series**, one **heavier combined moving average**, a **shaded intervention band**, a **dashed event marker**, hairline grid, serif title, and a source/disclaimer line.
 
 ## Chart grammar
 

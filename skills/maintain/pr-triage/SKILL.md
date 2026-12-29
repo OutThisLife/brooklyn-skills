@@ -50,10 +50,10 @@ shape. One cluster → one consolidated supersede.
 
 A pasted thread *is* the intake. Don't make them restate a bare URL.
 
-A support handoff with an owner/maintainer column is a shared board, not her queue. Take only rows
-whose owner names her (alone or shared); list the rest as "not yours" with no forge writes, even when
+A support handoff with an owner/maintainer column is a shared board, not the user's queue. Take only rows
+whose owner names them (alone or shared); list the rest as "not yours" with no forge writes, even when
 the ask is a broad "help these out". Approving, merging, salvaging or closing another maintainer's
-cluster is overreach she has to walk back.
+cluster is overreach they have to walk back.
 
 1. Pull out symptom, platform, linked PR/issue, what staff already said.
 2. Open those PRs; look for siblings on the same fix.
@@ -201,7 +201,7 @@ This is the default salvage ritual — not a rare escalation.
 5. Open **one** new PR/MR: `Supersedes #N, #M, …` for all members;
    `Closes`/`Fixes` only for issues it really fixes.
 6. Close the cluster (below).
-7. Run `no-tropes` on public comments.
+7. Run `humanizer` on public comments.
 
 Templates: [reference.md](reference.md).
 
@@ -219,7 +219,7 @@ After supersede or a merge that kills siblings:
 
 - Short approve (or merge if asked). Credit stays with the author.
 - Fork PR with CI `action_required`: approve each run (`gh api -X POST repos/<o>/<r>/actions/runs/<id>/approve`, ids from `actions/runs?head_sha=<head>`) so CI actually runs, then merge with `--auto`.
-- Before `--rebase --auto`, check `gh api repos/<o>/<r>/pulls/<N> --jq .rebaseable`. A branch that merged main over a conflict is `false`, and the rebase merge will fail. Never switch to squash or merge commits: she wants rebase only. Rebase the branch onto main yourself (maintainer push to the fork, or ssh if it touches workflows), push with lease, then arm `--rebase --match-head-commit <new-sha>`. If you can't push to the branch, report it.
+- Before `--rebase --auto`, check `gh api repos/<o>/<r>/pulls/<N> --jq .rebaseable`. A branch that merged main over a conflict is `false`, and the rebase merge will fail. Never switch to squash or merge commits when the repo or user wants rebase only. Rebase the branch onto main yourself (maintainer push to the fork, or ssh if it touches workflows), push with lease, then arm `--rebase --match-head-commit <new-sha>`. If you can't push to the branch, report it.
 - An author push after approval dismisses the review AND disables auto-merge. Re-check the new head's scope (`git show --remerge-diff` for merge commits), re-approve, re-approve its runs, and re-arm auto-merge.
 - Internal + **one tiny nit** → request-changes / ask them to fix first.
 - Anything bigger than a tiny nit → supersede, don't ball-bounce.

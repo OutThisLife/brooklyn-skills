@@ -21,6 +21,14 @@ Install the pr-triage and pr-ready skills from this repository.
 The agent should copy each requested `skills/<group>/<name>/` directory as a complete
 unit so references and bundled resources remain intact.
 
+The skills that write PR text, comments or posts finish with
+[`humanizer`](https://github.com/blader/humanizer), which isn't copied here.
+Install it alongside them:
+
+```bash
+npx skills add blader/humanizer
+```
+
 On [Hermes Agent](https://hermes-agent.nousresearch.com/docs) you can skip
 copying entirely — clone the repo and point at it, so `git pull` is the update
 path and every skill shows up as a slash command:
@@ -60,12 +68,11 @@ please /clean your work and then /pr-update
 
 Chaining them in one message is the normal case: the first skill does the work
 and the later ones pick up its output. A few pair up so often that `defaults.md`
-runs them without being asked — `clean` before any PR handoff, `no-tropes` on
-prose.
+runs them without being asked, like `clean` before any PR handoff.
 
 `triage` is agent- and repository-independent. Install its whole directory,
 including `references/batches.md`. Its fix-and-ship path uses the companion
-skills `work`, `cpr`, `clean`, `pr-update`, `pr-ready`, `no-tropes`, `ui-only`,
+skills `work`, `cpr`, `clean`, `pr-update`, `pr-ready`, `humanizer`, `ui-only`,
 and `ui-system`; include those when installing it on its own. It discovers the
 target repository's test runner rather than assuming one project's commands.
 During authorized fix-and-ship work, low-risk PRs are set to rebase auto-merge
@@ -96,12 +103,11 @@ points to.
 
 ## Contents
 
-- `ship/` (from a fresh worktree to a merged PR): [`work`](skills/ship/work/SKILL.md), [`clean`](skills/ship/clean/SKILL.md), [`cpr`](skills/ship/cpr/SKILL.md), [`pr-update`](skills/ship/pr-update/SKILL.md), [`pr-ready`](skills/ship/pr-ready/SKILL.md), [`babysit`](skills/ship/babysit/SKILL.md), [`stacked-pr`](skills/ship/stacked-pr/SKILL.md), [`ticket-ship`](skills/ship/ticket-ship/SKILL.md), [`list-open-work`](skills/ship/list-open-work/SKILL.md)
+- `ship/` (from a fresh worktree to a merged PR and the post about it): [`work`](skills/ship/work/SKILL.md), [`clean`](skills/ship/clean/SKILL.md), [`cpr`](skills/ship/cpr/SKILL.md), [`pr-update`](skills/ship/pr-update/SKILL.md), [`pr-ready`](skills/ship/pr-ready/SKILL.md), [`babysit`](skills/ship/babysit/SKILL.md), [`stacked-pr`](skills/ship/stacked-pr/SKILL.md), [`ticket-ship`](skills/ship/ticket-ship/SKILL.md), [`list-open-work`](skills/ship/list-open-work/SKILL.md), [`draft-tweet`](skills/ship/draft-tweet/SKILL.md)
 - `maintain/` (other people's issues and PRs): [`triage`](skills/maintain/triage/SKILL.md), [`pr-triage`](skills/maintain/pr-triage/SKILL.md)
 - `ui/` (building and checking interfaces): [`ui-only`](skills/ui/ui-only/SKILL.md), [`ui-system`](skills/ui/ui-system/SKILL.md), [`visual-verify`](skills/ui/visual-verify/SKILL.md), [`modern-web-guidance`](skills/ui/modern-web-guidance/SKILL.md)
-- `art/` (figures, characters, generated media): [`engraved-figures`](skills/art/engraved-figures/SKILL.md), [`emotional-direction`](skills/art/emotional-direction/SKILL.md), [`fal`](skills/art/fal/SKILL.md)
+- `art/` (figures): [`engraved-figures`](skills/art/engraved-figures/SKILL.md)
 - `think/` (understanding, looking things up, checking): [`intent-first`](skills/think/intent-first/SKILL.md), [`research`](skills/think/research/SKILL.md), [`verify`](skills/think/verify/SKILL.md), [`audit-only`](skills/think/audit-only/SKILL.md)
-- `write/` (prose and posts): [`no-tropes`](skills/write/no-tropes/SKILL.md), [`draft-tweet`](skills/write/draft-tweet/SKILL.md)
 - `system/` (speed, debugging, the Mac itself): [`perf`](skills/system/perf/SKILL.md), [`runtime-debug`](skills/system/runtime-debug/SKILL.md), [`free-disk-space`](skills/system/free-disk-space/SKILL.md), [`notarize-mac`](skills/system/notarize-mac/SKILL.md)
 - `shopping/` (browsing stores): [`shop-board`](skills/shopping/shop-board/SKILL.md)
 

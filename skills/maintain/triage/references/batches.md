@@ -70,7 +70,7 @@ Use an available scripting runtime to load persisted files and compute these che
 
 ## Public comments
 
-Short, factual, kind; follow `no-tropes` before posting. One useful disposition comment, not progress spam. Cite evidence rather than “AI triage says”.
+Short, factual, kind; follow `humanizer` before posting. One useful disposition comment, not progress spam. Cite evidence rather than “AI triage says”.
 
 - Duplicate: “Tracked in <canonical URL>: <shared cause>. <unique evidence preserved there, if any>.” Do not imply fixed.
 - Resolved: “Verified on <default SHA permalink>: <behavior/variants>. Fixed by <causal PR/commit URL>.” Only add release claims with independent verification.

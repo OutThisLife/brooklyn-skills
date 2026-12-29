@@ -28,7 +28,7 @@ Do these in order before writing any fix:
    screen, risk title, auto-merge classifier) apply to a single `/work` fix as
    much as to a sweep. Skipping them because the request said "/work" rather
    than "triage" is the failure: the PR ships without the risk and side-effect
-   sections she expects, and can duplicate her own open PR.
+   sections the user expects, and can duplicate their own open PR.
 1. **Find the issue.** Search open and closed issues with several phrasings
    (`gh issue list --state all --search "<q>"`), plus `in:title` variants. A
    closed issue with a close-by-PR may already cover it. Check that before you
@@ -37,9 +37,9 @@ Do these in order before writing any fix:
    `gh pr list --state all --search "<issue#>"` and with keywords. Drafts count:
    a contributor can park a finished fix as a draft because of an open-PR cap.
    If a complete fix exists, salvage it (cherry-pick the commit so authorship
-   is kept) instead of writing a parallel one. Check **her own** open PRs too
+   is kept) instead of writing a parallel one. Check **the user's own** open PRs too
    (`gh pr list --author @me --state open --json number,title,files,mergeable,autoMergeRequest`),
-   not only contributors': an armed-but-CONFLICTING PR of hers on the same
+   not only contributors': an armed-but-CONFLICTING PR of theirs on the same
    function is live work. Fold both into ONE combined PR that supersedes them
    (cherry-pick what applies, port the rest by hand onto main's current file
    layout, keep every `Co-authored-by`), then disarm (`gh pr merge N --disable-auto`)

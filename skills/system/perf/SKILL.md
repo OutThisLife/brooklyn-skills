@@ -25,7 +25,7 @@ one fits.
 
 ## Native macOS animation
 
-- Start with the repo's own runner and its doc (Goop: `docs/animation-performance.md`, `scripts/frame-pace.py`). Use raw Instruments only for what it doesn't capture.
+- Start with the repo's own runner and its doc. Use raw Instruments only for what it doesn't capture.
 - Measure the hitch time ratio (ms late per second) inside a marked window, not fps. Apple's bands: ≤10 good, ≤25 warning, >25 critical. Tag each hitch: app late (main thread, SwiftUI, CA commit) or render server/GPU late. Core Animation FPS isn't available on macOS.
 - Mark the window with `OSSignposter(subsystem:, category: .pointsOfInterest)` `beginAnimationInterval`/`endInterval`.
 - Record on a visible window, attached by pid (never to the user's installed app), with the Blank template and only the instruments you need: `xcrun xctrace record --template Blank --instrument Hitches --instrument 'Points of Interest' [--instrument SwiftUI|'Time Profiler'|Hangs] --attach <pid> --time-limit 4s --no-prompt --output <file>`. The stock Animation Hitches template can hang on stop under load.
