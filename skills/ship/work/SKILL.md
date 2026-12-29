@@ -1,16 +1,14 @@
 ---
 name: work
 description: >-
-  Kick off a task in a fresh isolated git worktree instead of the current
-  checkout. Use when the user invokes /work (optionally with a slug or
-  description) to start something new without touching their working tree.
+  Start feature, fix or redesign work in a fresh isolated git worktree. Use for
+  /work, or before the first edit of such work, unless the repo commits
+  straight to main.
 ---
 
 # /work
 
-`/work [slug]` is a declaration for this task: "spin up a dedicated worktree and
-do the work there." It applies to what the user is starting right now — it is
-not a standing rule that all work always happens in worktrees.
+`/work [slug]` creates a dedicated worktree and does the task there.
 
 When invoked:
 
@@ -95,17 +93,17 @@ how siblings handle `node_modules` / `.venv` / symlinks.
   against base, copy the file aside (`git show HEAD:<path> > …`) or use a
   throwaway worktree instead.
 - Every worker and subagent gets its own worktree, and the worktree path is in
-  its instructions. Verification, typecheck, and
-  tests use a detached worktree at `origin/<default>`. When its lockfile matches
+  its instructions. Check the change in its own worktree. Use a detached
+  worktree at `origin/<default>` only for base comparisons. When its lockfile matches
   the primary's, symlink every `node_modules` (root and workspace packages) to
   the primary's; install only on a lock change, after removing those links.
   Never edit, install, build, typecheck, or test in the primary checkout.
-- Prefer direct execution for focused fixes. Do not delegate routine sibling-path
-  audits or cleanup; reserve subagents for substantial independent work that
-  clearly saves time.
+- Give independent pieces to subagents, each in its own worktree, writing code
+  only: no builds or tests. The main agent combines them, then builds and tests
+  once. Do single-step fixes directly.
 - Default to pnpm for JavaScript package commands and install examples when the repository supports it. Respect an existing different package-manager/lockfile contract rather than introducing a second lockfile.
 - UI → `ui-only` + `ui-system`. Tests → whatever the repo uses.
 - When handing off, tell the user the worktree path and how to run it.
-- Ship → commit, push the branch, open a PR/MR to the default branch.
+- Ship → `cpr`.
 - Cleaning up → offer to remove worktrees whose branch is already merged.
 - Reviewing an existing PR instead of new work → `pr-triage`.

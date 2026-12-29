@@ -17,8 +17,8 @@ this is what a tracker adds on top.
 2. Confirm the correct base branch(es) before starting — some orgs need a
    release branch plus the default (`stacked-pr`). Never assume; verify the
    org's rule.
-3. Find the existing PR or start one (`work` → `pr-update`), then drive it
-   mergeable (`pr-ready`) and polish before handoff (`clean`).
+3. Find the existing PR or start one (`work`). Polish and publish with `cpr`,
+   then drive it mergeable with `pr-ready`.
 4. Read the repository's ticket/label guidance before selecting a handoff state; don't substitute generic workflow names. A PR that QA returned and you then fixed usually goes back to QA, not to code review. Report CI/deployment blockers separately: a testing state does not mean merge-ready. Link the PR and add a factual retest update when the user requests the handoff.
 5. Draft the stakeholder update — Slack or a ticket comment, short, `humanizer`.
    Don't send it unless asked.

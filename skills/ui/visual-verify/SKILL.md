@@ -12,8 +12,8 @@ passing test. Look at the running surface.
 
 1. Run the actual surface (dev server, app, TUI/GUI, Storybook — whatever shows
    this UI). Don't start one the user already has running.
-2. Capture what it looks like — screenshot it, or tell the user exactly how to
-   see it.
+2. Screenshot it. If capture is blocked, name the blocker, mark that state
+   unverified, and say how to open it.
 3. Compare against the reference: the design (Figma/mock), the sibling surface it
    should match, or the before state. Name the specific things you checked
    (color values, spacing, border, active state, contrast).

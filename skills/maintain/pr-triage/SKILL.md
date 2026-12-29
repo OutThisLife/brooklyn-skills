@@ -31,15 +31,16 @@ Batch ("we will be reviewing…") or a pasted Discord/`>>>…<<<` thread with a 
 ## Cluster the batch first (before per-PR verdicts)
 
 More than one PR/issue in front of you? Group them by the **fix they need**
-before you judge any single one. Multiple PRs on the same bug (or fragile
-subsystem) are **one consolidation**, not N salvages.
+before you judge any single one. Multiple PRs on the same root cause or bug
+class are **one consolidation**, not N salvages. Sharing a subsystem or file
+alone isn't enough.
 
-1. Map each PR/issue to the underlying fix and the files/subsystem it touches.
-2. Any two that fix the **same bug class or the same subsystem** → treat the
+1. Map each PR/issue to the underlying root cause and the fix it needs.
+2. Any two that share a **root cause or bug class** → treat the
    group as **one super-PR**: build the proper fix once, credit **every**
    author (`Co-authored-by` + `@handle`), and supersede the whole cluster.
-3. Default to consolidation. Only keep PRs separate when the fixes are genuinely
-   independent (different bug class, different area, no shared code).
+3. Within a shared root cause or bug class, default to consolidation. Keep PRs
+   separate when the bug class differs, even if they touch the same code.
 4. State the grouping up front, e.g. `#12 + #15 + #21 → one super-PR`,
    then run the per-PR loop **within** each group to confirm premises.
 
@@ -143,7 +144,7 @@ super-PR — don't emit a standalone salvage per member.
   when the shape is already wrong → that **is** supersede. You salvage it.
 - Inventing a fourth outcome (`request-changes`, `needs-info`, `wait-and-see`)
   for external PRs that need reshaping.
-- Emitting one verdict per PR when several fix the same bug/subsystem → that's
+- Emitting one verdict per PR when several share a root cause or bug class → that's
   **one** consolidated super-PR that supersedes the cluster, credit all authors.
 - Parking on someone else's confirmation when the PR's *shape* is already a
   supersede (wrong helper, wrong layer, no bug-class tests). Note the open
@@ -191,10 +192,10 @@ This is the default salvage ritual — not a rare escalation.
 3. Credit **every** author in the cluster: cherry-pick or `Co-authored-by` +
    `@handle` for each in the body.
 4. Tests for the bug class; green.
-5. Open **one** new PR/MR: `Supersedes #N, #M, …` for all members;
+5. Run the PR body and every public comment through `humanizer` before posting.
+6. Open **one** new PR/MR through `cpr`: `Supersedes #N, #M, …` for all members;
    `Closes`/`Fixes` only for issues it really fixes.
-6. Close the cluster (below).
-7. Run `humanizer` on public comments.
+7. Close the cluster (below).
 
 Templates: [reference.md](reference.md).
 
@@ -222,7 +223,7 @@ After supersede or a merge that kills siblings:
 
 Run this checklist at the end of each PR/item — don't wait to be reminded:
 
-- [ ] Batch clustered first: PRs sharing a fix/subsystem are grouped into ONE
+- [ ] Batch clustered first: PRs sharing a root cause or bug class are grouped into ONE
       super-PR, not enumerated as separate salvages.
 - [ ] Verdict is one of: approve / supersede / close-as-wrong-premise (no
       "keep open — ask author" for reshape work).

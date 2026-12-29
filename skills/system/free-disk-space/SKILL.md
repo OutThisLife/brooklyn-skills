@@ -35,7 +35,7 @@ Investigate first. Delete only regenerable data the user has authorized.
    descend into protected agent/IDE data.
 3. Explain what is large, whether it is regenerable, and the expected impact.
 4. Clean only safe targets:
-   - contents of `~/Library/Caches/`
+   - `~/Library/Caches/` entries, except those of the IDE or agent you're running in
    - unused package-manager cache entries, such as `pnpm store prune`
    - known browser model/GPU caches, never browser profile data
 5. For sparse files such as Docker's virtual disk, report actual disk use from

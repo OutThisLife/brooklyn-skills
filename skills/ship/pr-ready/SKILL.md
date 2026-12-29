@@ -1,11 +1,9 @@
 ---
 name: pr-ready
 description: >-
-  Clear everything blocking an existing PR/MR from merging — rebase onto the
-  default branch, get CI green, and resolve review threads (Copilot and human).
-  Use for "rebase on main", "make CI green", "fix CI/CD", "address the reviews",
-  "address Copilot", "review-loop", "get this mergeable", "babysit", "watch
-  this PR", or "keep an eye on CI".
+  Get an existing PR/MR mergeable: rebase, green CI, resolved review threads.
+  Use for "rebase on main", "fix CI", "address the reviews", or "babysit this
+  PR".
 ---
 
 # PR Ready
@@ -67,7 +65,7 @@ Arm automerge only when the user explicitly asks to merge or enable automerge. "
 3. Want a bot pass? Request the repo's review bot, then wait for it — don't spin
    forever; if it's stuck ~10–15m, say so. Check that the review it submits is for the PR's current head; a comment about how to ask for a review isn't one.
 4. Per comment: valid → fix and resolve. Wrong or outdated → short reply and
-   resolve. Nit out of scope → ask once. Never resolve a #1 maintainer comment
+   resolve. Nit out of scope → ask once. Never resolve a lead-maintainer comment
    without fixing it or an explicit override (`pr-triage`).
 5. Push (`pr-update` if they want the commits split).
 6. Repeat until unresolved threads are gone, or only ones they OK'd deferring.
@@ -99,9 +97,11 @@ Report the branch tip, checks status, and a short fixed-vs-replied summary.
 gh pr view <N> --json url,headRefName,baseRefName,statusCheckRollup
 gh pr checks <N>
 
-# GitHub — threads
-gh api repos/{owner}/{repo}/pulls/<N>/comments --jq '.[] | {user:.user.login,path,line,body:(.body[:200])}'
-gh api repos/{owner}/{repo}/pulls/<N>/reviews  --jq '.[] | {user:.user.login,state,body:(.body[:200])}'
+# GitHub — threads (only GraphQL returns isResolved and the thread ID)
+gh api graphql --paginate -f o=<OWNER> -f r=<REPO> -F n=<N> -f query='query($o:String!,$r:String!,$n:Int!,$endCursor:String){repository(owner:$o,name:$r){pullRequest(number:$n){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor} nodes{id isResolved isOutdated path comments(first:1){nodes{author{login} body}}}}}}}'
+gh api graphql -f id=<THREAD_ID> -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}'
+gh api --paginate repos/{owner}/{repo}/pulls/<N>/comments --jq '.[] | {user:.user.login,path,line,body:(.body[:200])}'
+gh api --paginate repos/{owner}/{repo}/pulls/<N>/reviews  --jq '.[] | {user:.user.login,state,body:(.body[:200])}'
 gh api repos/{owner}/{repo}/pulls/<N>/comments -f body='…' -F in_reply_to=<comment_id>
 gh pr edit <N> --add-reviewer "@copilot"   # if that's what the repo uses
 

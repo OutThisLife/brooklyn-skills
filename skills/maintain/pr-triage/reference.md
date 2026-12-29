@@ -2,6 +2,9 @@
 
 Use `gh` or `glab` to match the forge. Bodies are the same either way.
 
+Write every `#N` or `!N` below as a markdown link with the full URL. Two
+exceptions stay bare: titles, and `Closes`/`Fixes` lines, so auto-close works.
+
 ## Superseding PR/MR body
 
 ```markdown

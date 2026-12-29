@@ -31,8 +31,8 @@ remove it only once it works.
 1. Change the UI.
 2. Show it (or tell them how to look).
 3. Take feedback and iterate.
-4. When they say it's good / lgtm / clean it / commit it, then run checks,
-   use `clean`, commit, and do whatever else the repo needs.
+4. When they approve it, run the repo's required checks, then `cpr` (or `clean`
+   and commit, where the repo commits straight to main).
 
 If you're not sure whether to keep iterating, ask.
 

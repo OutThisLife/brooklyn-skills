@@ -1,10 +1,9 @@
 ---
 name: pr-update
 description: >-
-  Open a PR/MR if missing, or refresh an existing one's title and description
-  so they match the current diff. Preserves any media already in the body.
-  Use when the user says /pr-update, open a PR, update the PR, refresh the PR
-  title/description, or wants the PR opener/manager flow.
+  Open a PR/MR, or refresh an existing one so its title, description and commits
+  match the current diff. Keeps media already in the body. Use for "open a PR"
+  or "update the PR".
 ---
 
 # PR Update (open or refresh)
@@ -57,7 +56,8 @@ How can a reviewer try it? What did you run and observe? What remains unverified
 
 ## Commits
 
-Shape the branch's commits as part of opening/refreshing the PR.
+Shape the branch's commits as part of opening/refreshing the PR. If the repo
+forbids force pushes, leave pushed commits alone and add new topical ones.
 
 - Check effective `user.name` and `user.email` before committing. GitHub login
   does not set commit attribution. If email is unset or Git infers a local-host

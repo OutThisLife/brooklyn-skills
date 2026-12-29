@@ -74,13 +74,13 @@ GitLab origin:
 
 ```bash
 glab api user
-glab api "projects/<url-encoded-path>/merge_requests?state=opened&scope=all&per_page=100"
+glab api --paginate "projects/<url-encoded-path>/merge_requests?state=opened&scope=all&author_username=<me>&with_merge_status_recheck=true&per_page=100"
 ```
 
-Filter to author = me. `<url-encoded-path>` is **this** origin's path, not a
+`<url-encoded-path>` is **this** origin's path, not a
 path from another repo.
 
-GitHub origin: `gh pr list --author @me --state open --json number,title,headRefName,body`
+GitHub origin: `gh pr list --author @me --state open --limit 1000 --json number,title,headRefName,body`
 
 Ticket = first `\b[A-Z][A-Z0-9]+-\d+\b` in the title, then the branch, then the
 description. Use that key's tracker host as this repo uses it — don't guess a
@@ -97,12 +97,14 @@ Use `acli jira workitem search --paginate` and compare the distinct fetched coun
 Only the things that change what I'd do next:
 
 - Conflicts with the default branch — blocked, not in review. GitLab recomputes
-  mergeability lazily, so a plain MR GET happily returns a stale
-  `has_conflicts: false`. Force it and read `merge_status`:
+  mergeability lazily, so `has_conflicts: false` can be stale. The list call
+  requests a recheck. Re-read each MR until `detailed_merge_status` is no longer
+  `unchecked` or `checking`. GitLab ignores the recheck below Developer role, so
+  if it hasn't settled after a minute, report that MR's conflicts as unverified:
 
 ```bash
 glab api "projects/<path>/merge_requests/<iid>?include_diverged_commits_count=true"
-# cannot_be_merged + has_conflicts → needs a rebase; diverged_commits_count = how far behind
+# has_conflicts: true → needs a rebase; diverged_commits_count = how far behind
 ```
 
 - Red pipelines (`head_pipeline.status`).
