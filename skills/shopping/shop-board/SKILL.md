@@ -24,6 +24,11 @@ nothing is bought: the deliverable is a cart.
 
 ## Read the request
 
+Check for a personal overlay first:
+`grep -l "overlay for shop-board" ~/.agents/skills/*/SKILL.md ~/.claude/skills/*/SKILL.md`.
+If that finds a skill other than this one, read its file. Its sizes, stores and tastes are the
+defaults, and anything in the request wins over them.
+
 `references/vibes.md` maps loose words to settings: the store, sizes
 (optional), vibe groups, "… only", promo codes. No sizes means every size. No
 vibe words means the general groups (Everyday, Going out, Lounge & sleep,
