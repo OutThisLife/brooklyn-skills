@@ -18,7 +18,7 @@ location its harness expects. For example:
 Install the pr-triage and pr-ready skills from this repository.
 ```
 
-The agent should copy each requested `skills/<name>/` directory as a complete
+The agent should copy each requested `skills/<group>/<name>/` directory as a complete
 unit so references and bundled resources remain intact.
 
 On [Hermes Agent](https://hermes-agent.nousresearch.com/docs) you can skip
@@ -74,15 +74,15 @@ manual; existing checks and review requirements still apply.
 
 ## Research and verification
 
-[`research`](skills/research/SKILL.md) handles quick lookups, literature
+[`research`](skills/think/research/SKILL.md) handles quick lookups, literature
 reviews, implementation reuse and evidence checks in one workflow.
-[`verify`](skills/verify/SKILL.md) also works independently for a claim,
+[`verify`](skills/think/verify/SKILL.md) also works independently for a claim,
 citation or observable software outcome. Install the complete skill directories.
 
-The optional [paper lookup](skills/research/references/papers.md) queries
+The optional [paper lookup](skills/think/research/references/papers.md) queries
 arXiv, OpenAlex and Crossref from the CLI or a read-only local MCP server.
 Use native web and forge search or [Exa](https://exa.ai/mcp) for public
-prior art. The [private library](skills/research/references/memory.md) stores
+prior art. The [private library](skills/think/research/references/memory.md) stores
 Markdown outside the repository. No account is required for the bundled CLI.
 
 ## Always-on defaults
@@ -95,6 +95,17 @@ not invoked. It's harness-agnostic: append it to `~/.hermes/SOUL.md`
 points to.
 
 ## Contents
+
+- `ship/` (from a fresh worktree to a merged PR): [`work`](skills/ship/work/SKILL.md), [`clean`](skills/ship/clean/SKILL.md), [`cpr`](skills/ship/cpr/SKILL.md), [`pr-update`](skills/ship/pr-update/SKILL.md), [`pr-ready`](skills/ship/pr-ready/SKILL.md), [`babysit`](skills/ship/babysit/SKILL.md), [`stacked-pr`](skills/ship/stacked-pr/SKILL.md), [`ticket-ship`](skills/ship/ticket-ship/SKILL.md), [`list-open-work`](skills/ship/list-open-work/SKILL.md)
+- `maintain/` (other people's issues and PRs): [`triage`](skills/maintain/triage/SKILL.md), [`pr-triage`](skills/maintain/pr-triage/SKILL.md)
+- `ui/` (building and checking interfaces): [`ui-only`](skills/ui/ui-only/SKILL.md), [`ui-system`](skills/ui/ui-system/SKILL.md), [`visual-verify`](skills/ui/visual-verify/SKILL.md), [`modern-web-guidance`](skills/ui/modern-web-guidance/SKILL.md)
+- `art/` (figures, characters, generated media): [`engraved-figures`](skills/art/engraved-figures/SKILL.md), [`emotional-direction`](skills/art/emotional-direction/SKILL.md), [`fal`](skills/art/fal/SKILL.md)
+- `think/` (understanding, looking things up, checking): [`intent-first`](skills/think/intent-first/SKILL.md), [`research`](skills/think/research/SKILL.md), [`verify`](skills/think/verify/SKILL.md), [`audit-only`](skills/think/audit-only/SKILL.md)
+- `write/` (prose and posts): [`no-tropes`](skills/write/no-tropes/SKILL.md), [`draft-tweet`](skills/write/draft-tweet/SKILL.md)
+- `system/` (speed, debugging, the Mac itself): [`perf`](skills/system/perf/SKILL.md), [`runtime-debug`](skills/system/runtime-debug/SKILL.md), [`free-disk-space`](skills/system/free-disk-space/SKILL.md), [`notarize-mac`](skills/system/notarize-mac/SKILL.md)
+- `shopping/` (browsing stores): [`shop-board`](skills/shopping/shop-board/SKILL.md)
+
+The folders are only for browsing. Every skill keeps its own name, and `npx skills add OutThisLife/brooklyn-skills --skill <name>` finds it either way.
 
 - `skills/` — portable `SKILL.md` packages, invoked on demand
 - `defaults.md` — always-on baseline behaviors
@@ -113,7 +124,7 @@ the **[BB Workflows](https://gist.github.com/OutThisLife/69e87de53bb37ff85387cb1
 | [mac.md](https://gist.github.com/OutThisLife/69e87de53bb37ff85387cb120632f255#file-mac-md) | macOS install, zsh helper, LaunchAgent |
 | [windows.md](https://gist.github.com/OutThisLife/69e87de53bb37ff85387cb120632f255#file-windows-md) | Windows 11 install, Task Scheduler |
 
-MIT licensed, except `skills/modern-web-guidance`, which is the
+MIT licensed, except `skills/ui/modern-web-guidance`, which is the
 [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance)
 skill copied unmodified under Apache-2.0 (license in that directory). Its guides
 come from the `modern-web-guidance` npm CLI at run time, so only `SKILL.md` needs
