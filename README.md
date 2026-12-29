@@ -29,17 +29,6 @@ Install it alongside them:
 npx skills add blader/humanizer
 ```
 
-On [Hermes Agent](https://hermes-agent.nousresearch.com/docs) you can skip
-copying entirely — clone the repo and point at it, so `git pull` is the update
-path and every skill shows up as a slash command:
-
-```yaml
-# ~/.hermes/config.yaml
-skills:
-  external_dirs:
-    - ~/path/to/brooklyn-skills/skills
-```
-
 ## Example prompts
 
 Just name the skill in the sentence. The description in each `SKILL.md` is what
@@ -95,8 +84,7 @@ Markdown outside the repository. No account is required for the bundled CLI.
 ## Always-on defaults
 
 `defaults.md` is a small set of baseline behaviors meant to be **always loaded**,
-not invoked. It's harness-agnostic: append it to `~/.hermes/SOUL.md`
-([Hermes Agent](https://hermes-agent.nousresearch.com/docs)), your `AGENTS.md`
+not invoked. It's harness-agnostic: append it to your `AGENTS.md`
 (Claude Code, Codex, and most other agents), or `~/.cursor/rules/defaults.mdc`
 (Cursor, with `alwaysApply: true`). The skills handle the deeper workflows it
 points to.
