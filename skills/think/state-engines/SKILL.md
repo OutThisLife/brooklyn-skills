@@ -39,6 +39,7 @@ Model exclusive phases as algebraic sum types (discriminated unions / tagged enu
 
 - Mutate correlated state atomically behind one pure reducer (`(state, event) -> (nextState, effects)`), keeping I/O, network calls, process spawning, and timers in the outer shell.
 - Separate **Queries** (pure reads: cacheable, in-flight deduped, safe to retry) from **Mutations** (side-effecting writes: idempotency-keyed, guarded by an outbox or idempotency proxy, never blindly retried).
+- Model **optimistic updates** explicitly in the state type: reversible edits enter a `Pending { optimistic, rollback }` state so UI updates immediately, reconciles silently on ack, and rolls back in place with the reason on failure; irreversible mutations (payments, outbound sends, deliveries) stay visibly `InFlight` until confirmed.
 - Split **writes/lifecycles** from **reads/UI**: top-down state engines own transitions, invariants, and cancellation; bottom-up reactive projections (TypeScript signals/atoms/TanStack Query/Jotai, Swift `@Observable`, Rust snapshot streams) drive derived views and caches. Keep independent reactive atoms read-only over engine snapshots rather than letting hooks mutate lifecycle flags directly.
 - Consume or replace the previous state value on invalidating transitions so stale data cannot survive. Return named outcome unions for expected domain branches; reserve `Result` / exceptions for unrecoverable technical failures.
 
